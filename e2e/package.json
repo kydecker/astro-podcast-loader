@@ -10,11 +10,11 @@
 		"test": "playwright test"
 	},
 	"dependencies": {
-		"astro": "^7.5.2",
+		"astro": "^7.5.3",
 		"astro-podcast-loader": "workspace:*"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.66.0",
+		"@playwright/test": "^1.66.1",
 		"@types/node": "^26.6.12"
 	}
 }

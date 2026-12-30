@@ -52,15 +52,15 @@
 	},
 	"dependencies": {
 		"@types/sanitize-html": "^2.16.2",
-		"fast-xml-parser": "^5.11.2",
-		"sanitize-html": "^2.18.1"
+		"fast-xml-parser": "^5.12.2",
+		"sanitize-html": "^2.19.0"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
-		"astro": "^7.5.2",
-		"typescript": "^7.0.2",
-		"vite": "^8.4.4",
+		"astro": "^7.5.3",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6",
 		"vitest": "^5.1.2"
 	}
 }
