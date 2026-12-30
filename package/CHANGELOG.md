@@ -1,5 +1,11 @@
 # astro-podcast-loader
 
+## 0.1.1
+
+### Patch Changes
+
+- 8cb002a: Reduce the number of dependencies shipped with astro-podcast-loader.
+
 ## 0.1.0
 
 ### Minor Changes
