@@ -2,7 +2,7 @@
 astro-podcast-loader: minor
 ---
 
-**Breaking:** Remove `fetchFeed` and `podcastShowSchema` from `astro-podcast-loader/feed`. Use `loadFeed`, which fetches and parses a feed and validates its show:
+**Breaking:** Remove `fetchFeed`, `parseFeed` and `podcastShowSchema`, and the `PodcastFeed` and `PodcastShow` types, from `astro-podcast-loader/feed`. Use `loadFeed`, which fetches and parses a feed and validates its show:
 
 ```diff
 - import { fetchFeed, parseFeed } from "astro-podcast-loader/feed";

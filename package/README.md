@@ -266,12 +266,11 @@ The default options for [`sanitize`](#sanitize), to add to or filter. They're sa
 
 To build a custom loader or read a feed yourself, import these from `astro-podcast-loader/feed`:
 
-| Export                    | Description                                          |
-| ------------------------- | ---------------------------------------------------- |
-| [`loadFeed`](#loadfeed)   | Fetches and parses a feed, and validates its show.   |
-| [`parseFeed`](#parsefeed) | Parses a feed's XML into a show and its episodes.    |
-| [`parseXml`](#parsexml)   | Parses a feed's XML, keeping its original structure. |
-| [`text`](#text)           | Gets the text of an element from `parseXml`.         |
+| Export                  | Description                                          |
+| ----------------------- | ---------------------------------------------------- |
+| [`loadFeed`](#loadfeed) | Fetches and parses a feed, and validates its show.   |
+| [`parseXml`](#parsexml) | Parses a feed's XML, keeping its original structure. |
+| [`text`](#text)         | Gets the text of an element from `parseXml`.         |
 
 ### `loadFeed`
 
@@ -291,25 +290,19 @@ const withImages = episodes.map((episode) => ({
 }));
 ```
 
+`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`.
+
 Episodes aren't validated, so that you can change them first. Validate them with [`podcastEpisodeSchema`](#podcastepisodeschema), or a schema that extends it.
-
-### `parseFeed`
-
-`parseFeed(xml, options?)` parses XML you already have, like a saved or private feed. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`.
-
-```ts
-import { parseFeed } from "astro-podcast-loader/feed";
-
-const { show, episodes } = parseFeed(xml);
-```
-
-`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`. The data isn't validated. Validate episodes with [`podcastEpisodeSchema`](#podcastepisodeschema).
 
 ### `parseXml`
 
 `parseXml(xml)` parses a feed's XML into an object with its original element names, to read any field in the feed. Attributes start with `@_`, and `item` is always an array.
 
 ```ts
+import { parseXml, text } from "astro-podcast-loader/feed";
+
+const response = await fetch("https://friendsatthetable.libsyn.com/rss");
+const xml = await response.text();
 const [latest] = parseXml(xml).rss.channel.item;
 ```
 
@@ -323,7 +316,7 @@ text(latest.title); // "Perpetua Prelude 01"
 
 ### Feed types
 
-`ParseFeedOptions`, `LoadedFeed`, `PodcastFeed`, `PodcastShow`, `PodcastEpisode`, `Transcript` and `RssItem`.
+`ParseFeedOptions`, `LoadedFeed`, `PodcastEpisode`, `Transcript` and `RssItem`.
 
 ## License
 
