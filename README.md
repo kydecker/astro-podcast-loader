@@ -8,8 +8,7 @@
 - Links to transcripts and chapters, if the feed has them.
 - Gets episodes from one or more podcasts, newest first, with `getEpisodes`.
 
-> [!NOTE]
-> This loader reads podcast data from the RSS feed of a third-party hosting platform. To create, host and manage a podcast, use a platform like [Libsyn](https://libsyn.com), [Transistor](https://transistor.fm), [Buzzsprout](https://www.buzzsprout.com) or [Simplecast](https://www.simplecast.com), then give the loader the URL of your feed.
+> **Note:** This loader reads podcast data from the RSS feed of a third-party hosting platform. To create, host and manage a podcast, use a platform like [Libsyn](https://libsyn.com), [Transistor](https://transistor.fm), [Buzzsprout](https://www.buzzsprout.com) or [Simplecast](https://www.simplecast.com), then give the loader the URL of your feed.
 
 To get started, install the package:
 
