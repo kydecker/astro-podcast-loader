@@ -1,0 +1,14 @@
+---
+import EpisodeList from "../../components/EpisodeList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getAllEpisodes } from "../../lib/episodes";
+
+const episodes = await getAllEpisodes();
+---
+
+<BaseLayout title="All shows">
+	<EpisodeList
+		episodes={episodes}
+		base={(episode) => `/shows/${episode.collection}`}
+	/>
+</BaseLayout>

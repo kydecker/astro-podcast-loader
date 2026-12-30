@@ -1,0 +1,12 @@
+---
+import type { Episode } from "../lib/episodes";
+
+interface Props {
+	episode: Episode;
+}
+
+const { title, audio } = Astro.props.episode.data;
+---
+
+<audio controls preload="none" src={audio.url} aria-label={title}></audio>
+<a href={audio.url}>Download</a>

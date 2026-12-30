@@ -1,0 +1,29 @@
+{
+	"name": "astro-podcast-loader-workspace",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.30.1",
+	"scripts": {
+		"build": "pnpm --filter astro-podcast-loader build",
+		"test": "pnpm --filter astro-podcast-loader test",
+		"test:coverage": "pnpm --filter astro-podcast-loader test:coverage",
+		"test:e2e": "pnpm --filter e2e test",
+		"release": "changeset publish",
+		"check": "biome check",
+		"check:fix": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@changesets/cli": "^3.2.0",
+		"nano-staged": "^1.0.2",
+		"simple-git-hooks": "^2.14.0"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "./node_modules/.bin/nano-staged"
+	},
+	"nano-staged": {
+		"*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc,css,astro}": [
+			"biome check --write --no-errors-on-unmatched"
+		]
+	}
+}

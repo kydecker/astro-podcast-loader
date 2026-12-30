@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:cc="http://web.resource.org/cc/"
+  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+  xmlns:media="http://search.yahoo.com/mrss/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:podcast="https://podcastindex.org/namespace/1.0"
+  xmlns:googleplay="http://www.google.com/schemas/play-podcasts/1.0"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:libsyn="https://rss.libsyn.com/ns.xml">
+  <channel>
+    <atom:link href="https://rss.libsyn.com/shows/574115/destinations/4970820.xml" rel="self" type="application/rss+xml"/>
+    <title>Side Story</title>
+    <pubDate>Wed, 23 Dec 2026 10:49:51 +0000</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:49:51 +0000</lastBuildDate>
+    <generator>Libsyn RSSgen 1.0</generator>
+    <libsyn:show-id>574115</libsyn:show-id>
+    <libsyn:last-updated>2026-12-05T18:34:25Z</libsyn:last-updated>
+    <link>https://sidestory.libsyn.com/</link>
+    <language>en</language>
+    <copyright><![CDATA[2025]]></copyright>
+    <docs>https://sidestory.libsyn.com/</docs>
+    <itunes:summary><![CDATA[Side Story is a bi-weekly podcast about games and the stories we tell about them, presented by Friends at the Table and supported by our patrons at friendsatthetable.cash.]]></itunes:summary>
+    <image>
+      <url>https://static.libsyn.com/p/assets/7/2/b/7/72b77ec78240a9d816c3140a3186d450/sidestory-podast-cover-20250401-6pymi0cu0g.jpg</url>
+      <title>Side Story</title>
+      <link><![CDATA[https://sidestory.libsyn.com/]]></link>
+    </image>
+    <itunes:author>Friends at the Table</itunes:author>
+		<itunes:category text="Leisure">
+  <itunes:category text="Video Games" />
+</itunes:category>
+<itunes:category text="Leisure">
+  <itunes:category text="Hobbies" />
+</itunes:category>
+    <itunes:image href="https://static.libsyn.com/p/assets/7/2/b/7/72b77ec78240a9d816c3140a3186d450/sidestory-podast-cover-20250401-6pymi0cu0g.jpg" />
+    <itunes:explicit>true</itunes:explicit>
+    <description><![CDATA[Side Story is a bi-weekly podcast about games and the stories we tell about them, presented by Friends at the Table and supported by our patrons at friendsatthetable.cash.]]></description>
+    <itunes:type>episodic</itunes:type>
+    <itunes:keywords />
+    <item>
+      <title>02: Tim Rabbit, The British Bugs Bunny</title>
+      <itunes:title>02: Tim Rabbit, The British Bugs Bunny</itunes:title>
+      <pubDate>Tue, 15 Apr 2025 08:26:14 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[31d2fde4-cb80-46ed-882b-f9b41ab71674]]></guid>
+      <link><![CDATA[https://sidestory.show/02-tim-rabbit-the-british-bugs-bunny]]></link>
+      <description><![CDATA[<p>What would you do if you were a little digital guy, running around in a Tron or Reboot style game world? Would you solve puzzles and investigate the myserious of the mansion-that-would-be-your-inheritence? Would you stalk the bogs of Britain, evading authoritarian robots and hunting for giant batteries? Or perhaps you would commit yourself to the noblest of goals, God's One True Task: Repeatedly raising and lowering all four windows of your Hyundai IONIQ 5, one at a time, while repeatedly taking selfies...</p> <p><strong>Games Discussed this episode: Blue Prince, InZOI, Closer the Distance, Orwell, Atomfall</strong></p>]]></description>
+      <content:encoded><![CDATA[<p>What would you do if you were a little digital guy, running around in a Tron or Reboot style game world? Would you solve puzzles and investigate the myserious of the mansion-that-would-be-your-inheritence? Would you stalk the bogs of Britain, evading authoritarian robots and hunting for giant batteries? Or perhaps you would commit yourself to the noblest of goals, God's One True Task: Repeatedly raising and lowering all four windows of your Hyundai IONIQ 5, one at a time, while repeatedly taking selfies...</p> <p>Games Discussed this episode: Blue Prince, InZOI, Closer the Distance, Orwell, Atomfall</p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/fa87551f-de56-4971-a0d1-a3c6eabc913f/side-story-02.mp3?dest-id=4970820" length="190369536" type="audio/mpeg" />
+      <itunes:duration>02:07:44</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>01: It's All About the Bird</title>
+      <itunes:title>01: It's All About the Bird</itunes:title>
+      <pubDate>Tue, 01 Apr 2025 18:15:25 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[2a913cec-82fb-4cdf-86ba-ec8e547a8ace]]></guid>
+      <link><![CDATA[https://sidestory.show/01-its-all-about-the-bird]]></link>
+      <description><![CDATA[<p>Around these parts, it isn't April Fools Day, it's April Truths Day, and today's big truth: Friends at the Table has a new podcast for you. It's about games and the stories they make us tell. It's that simple. It's hosted by Austin, with guests from the rest of the main show's cast.  It's going to come out every two weeks, probably on Mondays. Today was an exception. Because of the holiday. </p> <p>Oh, and for $10 <a href="friendsatthetable.cash">Patrons</a>, it means the beginning of an exclusive Let's Play, the first episode of which is available right now (and hey, we'll <a href= "https://youtu.be/y2x6KwmkUEQ">put this one out for free</a>). </p>]]></description>
+      <content:encoded><![CDATA[<p>Around these parts, it isn't April Fools Day, it's April Truths Day, and today's big truth: Friends at the Table has a new podcast for you. It's about games and the stories they make us tell. It's that simple. It's hosted by Austin, with guests from the rest of the main show's cast. It's going to come out every two weeks, probably on Mondays. Today was an exception. Because of the holiday. </p> <p>Oh, and for $10 <a href="friendsatthetable.cash">Patrons</a>, it means the beginning of an exclusive Let's Play, the first episode of which is available right now (and hey, we'll <a href= "https://youtu.be/y2x6KwmkUEQ">put this one out for free</a>). </p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/fa87551f-de56-4971-a0d1-a3c6eabc913f/side-story-01.mp3?dest-id=4970820" length="206380032" type="audio/mpeg" />
+      <itunes:duration>02:18:51</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

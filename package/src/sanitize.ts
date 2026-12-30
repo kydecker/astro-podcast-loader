@@ -1,0 +1,58 @@
+import { decodeHTML } from "entities";
+import sanitizeHtml, { type IOptions } from "sanitize-html";
+
+/** Options for sanitize-html, or a function whose output is used as is. */
+export type Sanitize = IOptions | ((html: string) => string);
+
+/**
+ * The defaults of sanitize-html, plus images.
+ * @example
+ * ```ts
+ * // Allow everything but tables
+ * podcastLoader({
+ * 	url: "https://friendsatthetable.libsyn.com/rss",
+ * 	sanitize: {
+ * 		allowedTags: sanitizeDefaults.allowedTags.filter((tag) => tag !== "table"),
+ * 	},
+ * });
+ * ```
+ */
+export const sanitizeDefaults = {
+	...sanitizeHtml.defaults,
+	allowedTags: [...sanitizeHtml.defaults.allowedTags, "img"],
+};
+
+export const sanitizeNotes = (html: string, sanitize: Sanitize = {}): string =>
+	typeof sanitize === "function"
+		? sanitize(html)
+		: sanitizeHtml(html, { ...sanitizeDefaults, ...sanitize });
+
+const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"];
+
+/** Tags that don't separate words. */
+const INLINE_TAGS = "a b code em font i s small span strong sub sup u".split(
+	" ",
+);
+
+/** The paragraphs of some HTML as plain text, without headings. */
+export const toParagraphs = (html: string): string[] => {
+	let content = "";
+	const separate = (tag: string) => {
+		if (tag === "p" || HEADINGS.includes(tag)) content += "\0";
+		else if (!INLINE_TAGS.includes(tag)) content += " ";
+	};
+	sanitizeHtml(html, {
+		allowedTags: [],
+		nonTextTags: ["script", "style", ...HEADINGS],
+		onOpenTag: separate,
+		onCloseTag: separate,
+		textFilter: (text) => {
+			content += decodeHTML(text);
+			return "";
+		},
+	});
+	return content
+		.split("\0")
+		.map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
+		.filter(Boolean);
+};

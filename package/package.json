@@ -1,0 +1,68 @@
+{
+	"name": "astro-podcast-loader",
+	"version": "0.0.0",
+	"description": "An Astro content loader that turns a podcast RSS feed into a content collection.",
+	"homepage": "https://github.com/kydecker/astro-podcast-loader#readme",
+	"author": "Ky Decker",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/kydecker/astro-podcast-loader"
+	},
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./episodes": {
+			"types": "./dist/episodes.d.ts",
+			"import": "./dist/episodes.js"
+		},
+		"./feed": {
+			"types": "./dist/feed.d.ts",
+			"import": "./dist/feed.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"scripts": {
+		"build": "tsc --project tsconfig.build.json",
+		"test": "vitest",
+		"test:coverage": "vitest run --coverage"
+	},
+	"keywords": [
+		"astro",
+		"astro-loader",
+		"content-collections",
+		"feed",
+		"itunes",
+		"podcast",
+		"rss",
+		"withastro"
+	],
+	"peerDependencies": {
+		"astro": ">=7.0.0"
+	},
+	"dependencies": {
+		"@types/sanitize-html": "^2.16.2",
+		"entities": "^9.0.0",
+		"fast-xml-parser": "^5.11.2",
+		"github-slugger": "^2.0.0",
+		"sanitize-html": "^2.18.1"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.12",
+		"@vitest/coverage-v8": "^5.1.2",
+		"astro": "^7.5.2",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.4",
+		"vitest": "^5.1.2"
+	}
+}

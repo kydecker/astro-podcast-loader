@@ -1,0 +1,21 @@
+---
+import { getEpisodes } from "astro-podcast-loader/episodes";
+import EpisodeList from "../components/EpisodeList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const episodes = await getEpisodes("friendsAtTheTable");
+const seasons = [...new Set(episodes.map(({ data }) => data.season))];
+---
+
+<BaseLayout title="Episodes">
+	<ul data-testid="seasons">
+		{
+			seasons.map((season) => (
+				<li>
+					<a href={`/seasons/${season}`}>Season {season}</a>
+				</li>
+			))
+		}
+	</ul>
+	<EpisodeList episodes={episodes} />
+</BaseLayout>

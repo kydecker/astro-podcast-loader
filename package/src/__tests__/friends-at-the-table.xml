@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:cc="http://web.resource.org/cc/"
+  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+  xmlns:media="http://search.yahoo.com/mrss/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:podcast="https://podcastindex.org/namespace/1.0"
+  xmlns:googleplay="http://www.google.com/schemas/play-podcasts/1.0"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:libsyn="https://rss.libsyn.com/ns.xml">
+  <channel>
+    <atom:link href="https://rss.libsyn.com/shows/103371/destinations/550849.xml" rel="self" type="application/rss+xml"/>
+    <title>Friends at the Table</title>
+    <pubDate>Thu, 24 Dec 2026 07:02:30 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:02:30 +0000</lastBuildDate>
+    <generator>Libsyn RSSgen 1.0</generator>
+    <libsyn:show-id>103371</libsyn:show-id>
+    <libsyn:last-updated>2026-03-10T03:28:15Z</libsyn:last-updated>
+    <link>https://friendsatthetable.net</link>
+    <language>en</language>
+    <copyright><![CDATA[Friends at the Table Copyright 2015. All rights reserved.]]></copyright>
+    <docs>https://friendsatthetable.net</docs>
+    <itunes:summary><![CDATA[Friends at the Table is an actual play podcast about critical worldbuilding, smart characterization, and fun interaction between good friends. Find us (and a listener guide) @Friends_Table on Twitter.]]></itunes:summary>
+    <image>
+      <url>https://static.libsyn.com/p/assets/7/d/8/1/7d815f6a3dd6d5f6d959afa2a1bf1c87/PerpetuaCover-20250314-66jtvbngjf.jpg</url>
+      <title>Friends at the Table</title>
+      <link><![CDATA[https://friendsatthetable.net]]></link>
+    </image>
+    <itunes:author>Friends at the Table</itunes:author>
+		<itunes:category text="Fiction" />
+<itunes:category text="Leisure">
+  <itunes:category text="Games" />
+</itunes:category>
+    <itunes:image href="https://static.libsyn.com/p/assets/7/d/8/1/7d815f6a3dd6d5f6d959afa2a1bf1c87/PerpetuaCover-20250314-66jtvbngjf.jpg" />
+    <itunes:explicit>true</itunes:explicit>
+    <description><![CDATA[Friends at the Table is an actual play podcast about critical worldbuilding, smart characterization, and fun interaction between good friends. Find us (and a listener guide) @Friends_Table on Twitter.]]></description>
+    <itunes:type>serial</itunes:type>
+    <itunes:keywords />
+    <item>
+      <title>Perpetua Prelude 01</title>
+      <itunes:title>Perpetua Prelude 01</itunes:title>
+      <pubDate>Thu, 13 Mar 2025 23:17:00 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[977a3d35-0bc6-46be-8656-f545d1de817f]]></guid>
+      <link><![CDATA[https://friendsatthetable.net/perpetua-prelude-01]]></link>
+      <description><![CDATA[<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> <p>Welcome to Perpetua: Prelude, a short, six episode prologue to Perpetua, our next full season of Friends at the Table. For Perpetua proper, we'll be playing Fabula Ultima, following two groups of unlikely heroes as they investigate ancient mysteries, confront rivals and villains, and grow together as friends and allies. </p> <p>Find the game we're playing, Cartographer: Atlas edition at <a href= "https://the-ravensridge-press.itch.io/cartograph-atlas-edition">https://the-ravensridge-press.itch.io/cartograph-atlas-edition</a></p> <p><img src= "//assets.libsyn.com/show/103371/cartographer_party-20250313-92ibjl9nkl.png" alt="" width="596" height="623" /></p>]]></description>
+      <content:encoded><![CDATA[<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> <p>Welcome to Perpetua: Prelude, a short, six episode prologue to Perpetua, our next full season of Friends at the Table. For Perpetua proper, we'll be playing Fabula Ultima, following two groups of unlikely heroes as they investigate ancient mysteries, confront rivals and villains, and grow together as friends and allies. </p> <p>Find the game we're playing, Cartographer: Atlas edition at <a href= "https://the-ravensridge-press.itch.io/cartograph-atlas-edition">https://the-ravensridge-press.itch.io/cartograph-atlas-edition</a></p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/friendsatthetable/Perpetua_Prelude_01.mp3?dest-id=550849" length="90875096" type="audio/mpeg" />
+      <itunes:duration>01:25:25</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:season>9</itunes:season>
+      <itunes:episode>1</itunes:episode>
+      <itunes:image href="https://static.libsyn.com/p/assets/8/e/7/0/8e70698e0881351ad959afa2a1bf1c87/PerpetuaCover.jpg" />
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

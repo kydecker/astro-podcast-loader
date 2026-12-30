@@ -1,0 +1,28 @@
+---
+import type { Episode } from "../lib/episodes";
+
+interface Props {
+	episodes: Episode[];
+	/** The path that episode ids are added to. */
+	base?: (episode: Episode) => string;
+}
+
+const { episodes, base = () => "/episodes" } = Astro.props;
+---
+
+<ul data-testid="episodes">
+	{
+		episodes.map((episode) => (
+			<li>
+				<a href={`${base(episode)}/${episode.id}`}>{episode.data.title}</a>
+				<time datetime={episode.data.pubDate.toISOString()}>
+					{episode.data.pubDate.toLocaleDateString("en", {
+						dateStyle: "long",
+						timeZone: "UTC",
+					})}
+				</time>
+				<p>{episode.data.summary}</p>
+			</li>
+		))
+	}
+</ul>

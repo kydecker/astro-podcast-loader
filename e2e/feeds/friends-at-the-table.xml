@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:cc="http://web.resource.org/cc/"
+  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+  xmlns:media="http://search.yahoo.com/mrss/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:podcast="https://podcastindex.org/namespace/1.0"
+  xmlns:googleplay="http://www.google.com/schemas/play-podcasts/1.0"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:libsyn="https://rss.libsyn.com/ns.xml">
+  <channel>
+    <atom:link href="https://rss.libsyn.com/shows/103371/destinations/550849.xml" rel="self" type="application/rss+xml"/>
+    <title>Friends at the Table</title>
+    <pubDate>Thu, 24 Dec 2026 07:02:30 +0000</pubDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:02:30 +0000</lastBuildDate>
+    <generator>Libsyn RSSgen 1.0</generator>
+    <libsyn:show-id>103371</libsyn:show-id>
+    <libsyn:last-updated>2026-03-10T03:28:15Z</libsyn:last-updated>
+    <link>https://friendsatthetable.net</link>
+    <language>en</language>
+    <copyright><![CDATA[Friends at the Table Copyright 2015. All rights reserved.]]></copyright>
+    <docs>https://friendsatthetable.net</docs>
+    <itunes:summary><![CDATA[Friends at the Table is an actual play podcast about critical worldbuilding, smart characterization, and fun interaction between good friends. Find us (and a listener guide) @Friends_Table on Twitter.]]></itunes:summary>
+    <image>
+      <url>https://static.libsyn.com/p/assets/7/d/8/1/7d815f6a3dd6d5f6d959afa2a1bf1c87/PerpetuaCover-20250314-66jtvbngjf.jpg</url>
+      <title>Friends at the Table</title>
+      <link><![CDATA[https://friendsatthetable.net]]></link>
+    </image>
+    <itunes:author>Friends at the Table</itunes:author>
+		<itunes:category text="Fiction" />
+<itunes:category text="Leisure">
+  <itunes:category text="Games" />
+</itunes:category>
+    <itunes:image href="https://static.libsyn.com/p/assets/7/d/8/1/7d815f6a3dd6d5f6d959afa2a1bf1c87/PerpetuaCover-20250314-66jtvbngjf.jpg" />
+    <itunes:explicit>true</itunes:explicit>
+    <description><![CDATA[Friends at the Table is an actual play podcast about critical worldbuilding, smart characterization, and fun interaction between good friends. Find us (and a listener guide) @Friends_Table on Twitter.]]></description>
+    <itunes:type>serial</itunes:type>
+    <itunes:keywords />
+    <item>
+      <title>Perpetua Prelude 02</title>
+      <itunes:title>Perpetua Prelude 02</itunes:title>
+      <pubDate>Thu, 20 Mar 2025 22:21:11 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[ad147106-6788-4c63-b9bc-efd3d2d64a88]]></guid>
+      <link><![CDATA[https://friendsatthetable.net/perpetua-prelude-02]]></link>
+      <description><![CDATA[<p dir="ltr">Minds driven by curiosity and hearts filled with hope, the expedition group sets off across the sea that separates their homeland from the rest of the world. From the perspective offered by their airship, they get a taste of what is to come: Palaces and plazas! Mountains and rivers! Strange, draconic towers! A land of life and lore, filled with knowledge yet unknown to them! But first… there's the matter of the smoke coming from the engine room.</p> <p dir="ltr"><em><img src= "" width="651" height="652" /></em></p>]]></description>
+      <content:encoded><![CDATA[<p dir="ltr">Minds driven by curiosity and hearts filled with hope, the expedition group sets off across the sea that separates their homeland from the rest of the world. From the perspective offered by their airship, they get a taste of what is to come: Palaces and plazas! Mountains and rivers! Strange, draconic towers! A land of life and lore, filled with knowledge yet unknown to them! But first… there's the matter of the smoke coming from the engine room.</p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/friendsatthetable/Perpetua_Prelude_02.mp3?dest-id=550849" length="121489361" type="audio/mpeg" />
+      <itunes:duration>01:53:06</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:season>9</itunes:season>
+      <itunes:episode>2</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Perpetua Prelude 01</title>
+      <itunes:title>Perpetua Prelude 01</itunes:title>
+      <pubDate>Thu, 13 Mar 2025 23:17:00 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[977a3d35-0bc6-46be-8656-f545d1de817f]]></guid>
+      <link><![CDATA[https://friendsatthetable.net/perpetua-prelude-01]]></link>
+      <description><![CDATA[<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> <p>Welcome to Perpetua: Prelude, a short, six episode prologue to Perpetua, our next full season of Friends at the Table. For Perpetua proper, we'll be playing Fabula Ultima, following two groups of unlikely heroes as they investigate ancient mysteries, confront rivals and villains, and grow together as friends and allies. </p> <p><img src= "//assets.libsyn.com/show/103371/cartographer_party-20250313-92ibjl9nkl.png" alt="" width="596" height="623" /></p>]]></description>
+      <content:encoded><![CDATA[<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> <p>Welcome to Perpetua: Prelude, a short, six episode prologue to Perpetua, our next full season of Friends at the Table. For Perpetua proper, we'll be playing Fabula Ultima, following two groups of unlikely heroes as they investigate ancient mysteries, confront rivals and villains, and grow together as friends and allies. </p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/friendsatthetable/Perpetua_Prelude_01.mp3?dest-id=550849" length="90875096" type="audio/mpeg" />
+      <itunes:duration>01:25:25</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:season>9</itunes:season>
+      <itunes:episode>1</itunes:episode>
+      <itunes:image href="https://static.libsyn.com/p/assets/8/e/7/0/8e70698e0881351ad959afa2a1bf1c87/PerpetuaCover.jpg" />
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>PARTIZAN 48: Post Mortem</title>
+      <itunes:title>PARTIZAN 48: Post Mortem</itunes:title>
+      <pubDate>Fri, 05 Feb 2021 06:53:44 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[1becf46c-be7f-436b-8a64-7b5c21c25a8b]]></guid>
+      <link><![CDATA[https://friendsatthetable.net/partizan-48-post-mortem]]></link>
+      <description><![CDATA[<p>Hey everyone! Join Austin Walker, Ali Acampora, Keith J. Carberry, Sylvia Clare, Jack de Quidt, Janine Hawkins, Art Martinez-Tebbel, and Andrew Lee Swan as we say farewell to PARTIZAN and answer audience questions!</p> <p>Thank you so much for listening and for your support throughout the season!</p> <p>We will be taking a break for the next couple of weeks as we continue to develop the next season. Any updates will appear in this feed, so keep an eye or an ear out!</p>]]></description>
+      <content:encoded><![CDATA[<p>Hey everyone! Join Austin Walker, Ali Acampora, Keith J. Carberry, Sylvia Clare, Jack de Quidt, Janine Hawkins, Art Martinez-Tebbel, and Andrew Lee Swan as we say farewell to PARTIZAN and answer audience questions!</p> <p>Thank you so much for listening and for your support throughout the season!</p> <p>We will be taking a break for the next couple of weeks as we continue to develop the next season. Any updates will appear in this feed, so keep an eye or an ear out!</p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/friendsatthetable/FatT316PZN48.mp3?dest-id=550849" length="208186913" type="audio/mpeg" />
+      <itunes:duration>03:35:28</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:season>6</itunes:season>
+      <itunes:episode>63</itunes:episode>
+      <itunes:image href="https://static.libsyn.com/p/assets/c/9/3/e/c93e4cac167b0adf/Partizan_S6_art.png" />
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+    <item>
+      <title>Bluff City Teaser</title>
+      <itunes:title>Bluff City Teaser</itunes:title>
+      <pubDate>Thu, 27 Jul 2017 00:52:49 +0000</pubDate>
+      <guid isPermaLink="false"><![CDATA[http://friendsatthetable.net/e/bluff-city-teaser/]]></guid>
+      <link><![CDATA[http://friendsatthetable.net/e/bluff-city-teaser/]]></link>
+      <description><![CDATA[<p><span style= "font-family: arial, helvetica, sans-serif; font-size: 10pt;">A teaser for the first episode of our new patreon exclusive monthly campaign, Bluff City! Get access and listen at friendsatthetable.cash!</span></p>]]></description>
+      <content:encoded><![CDATA[<p>A teaser for the first episode of our new patreon exclusive monthly campaign, Bluff City! Get access and listen at friendsatthetable.cash!</p>]]></content:encoded>
+      <enclosure url="https://traffic.libsyn.com/secure/friendsatthetable/bluffcitytea-podbean.mp3?dest-id=550849" length="7767697" type="audio/mpeg" />
+      <itunes:duration>04:48</itunes:duration>
+      <itunes:explicit>true</itunes:explicit>
+      <itunes:keywords />
+      <itunes:season>4</itunes:season>
+      <itunes:episode>6</itunes:episode>
+      <itunes:image href="https://static.libsyn.com/p/assets/4/a/c/0/4ac0a7ffd3d06309/f_tt_s4_.jpg" />
+      <itunes:episodeType>trailer</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

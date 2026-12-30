@@ -1,0 +1,240 @@
+import GithubSlugger, { slug as slugify } from "github-slugger";
+import { parseXml, type RssItem, text } from "./feed.js";
+import { type Sanitize, sanitizeNotes, toParagraphs } from "./sanitize.js";
+import {
+	attr,
+	categoryNames,
+	toBoolean,
+	toNumber,
+	toSeconds,
+	toTranscripts,
+} from "./values.js";
+
+export interface GenerateSlugOptions {
+	link?: string;
+	guid?: string;
+	title?: string;
+}
+
+export interface ParseFeedOptions {
+	/**
+	 * Generates an episode's slug. Must be unique within the feed.
+	 * @default The slugified title, like "perpetua-prelude-01".
+	 * @example
+	 * ```ts
+	 * // The last segment of the episode's link
+	 * generateSlug: ({ link }) => link?.split("/").filter(Boolean).at(-1)
+	 * ```
+	 */
+	generateSlug?: (item: GenerateSlugOptions) => string | undefined;
+	/**
+	 * Options for sanitize-html, or a function to replace it.
+	 * Each option replaces its default. Output of a function is used as is.
+	 * @default sanitizeDefaults
+	 * @example
+	 * ```ts
+	 * // Turn <h1> into <h2>
+	 * sanitize: { transformTags: { h1: "h2" } }
+	 * ```
+	 * @example
+	 * ```ts
+	 * // Remove empty paragraphs
+	 * sanitize: (html) =>
+	 * 	sanitizeHtml(html, sanitizeDefaults).replace(/<p>\s*<\/p>/g, "")
+	 * ```
+	 */
+	sanitize?: Sanitize;
+}
+
+/** A show, before validation. */
+export interface PodcastShow {
+	title?: string;
+	/** The opening paragraphs as plain text. */
+	summary: string;
+	/** Sanitized HTML. */
+	description: string;
+	link?: string;
+	image?: string;
+	author?: string;
+	language?: string;
+	copyright?: string;
+	/** Categories and subcategories, in feed order. */
+	categories: string[];
+	type?: string;
+	explicit?: boolean;
+}
+
+export interface PodcastFeed {
+	show: PodcastShow;
+	/** In feed order. */
+	episodes: PodcastEpisode[];
+}
+
+export interface Transcript {
+	url: string;
+	/** The MIME type, like "text/vtt". */
+	type?: string;
+	language?: string;
+	/** "captions" if the transcript has timings. */
+	rel?: string;
+}
+
+/** An episode, before validation. */
+export interface PodcastEpisode {
+	slug: string;
+	guid: string;
+	title?: string;
+	link?: string;
+	/** The date as written in the feed. */
+	pubDate?: string;
+	season?: number;
+	episode?: number;
+	episodeType?: string;
+	explicit?: boolean;
+	audio: { url?: string; type?: string; length?: number };
+	/** The same transcript in each format the feed has. */
+	transcripts: Transcript[];
+	/** A JSON file of chapters. */
+	chapters?: { url: string; type?: string };
+	durationSeconds?: number;
+	/** The episode's cover, or the show's if it has none. */
+	image?: string;
+	/** The opening paragraphs as plain text. */
+	summary: string;
+	/** Sanitized show notes, from the longer of `description` and `content:encoded`. */
+	html: string;
+}
+
+const SUMMARY_LENGTH = 200;
+
+const toSummary = (html: string): string => {
+	let summary = "";
+	for (const paragraph of toParagraphs(html)) {
+		if (summary.length >= SUMMARY_LENGTH) break;
+		summary = summary ? `${summary} ${paragraph}` : paragraph;
+	}
+	return summary;
+};
+
+/**
+ * Fetches a feed's XML, throwing if the response isn't successful.
+ * @example
+ * ```ts
+ * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
+ * ```
+ */
+export const fetchFeed = async (url: string): Promise<string> => {
+	const response = await fetch(url);
+	if (!response.ok) {
+		throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
+	}
+	return response.text();
+};
+
+/** A slug made from a title, without repeated hyphens. */
+const titleSlug = (title: string): string =>
+	slugify(title).split("-").filter(Boolean).join("-");
+
+/** Slugs made from titles, numbering repeats from the oldest. */
+const titleSlugs = (items: GenerateSlugOptions[]): string[] => {
+	const slugger = new GithubSlugger();
+	return [...items]
+		.reverse()
+		.map(({ title = "", guid = "" }) => slugger.slug(titleSlug(title) || guid))
+		.reverse();
+};
+
+/**
+ * Parses a podcast feed's XML into its show and episodes, without validating them.
+ * @example
+ * ```ts
+ * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
+ * const { show, episodes } = parseFeed(xml);
+ * ```
+ */
+export const parseFeed = (
+	xml: string,
+	{ generateSlug, sanitize }: ParseFeedOptions = {},
+): PodcastFeed => {
+	const channel = parseXml(xml).rss?.channel;
+	if (!channel) throw new Error("Not an RSS feed: no <channel> found");
+	const items: RssItem[] = channel.item ?? [];
+	const channelImage =
+		attr(channel["itunes:image"], "href") ?? text(channel.image?.url);
+
+	const drafts = items.map((item) => ({
+		item,
+		link: text(item.link),
+		guid: text(item.guid),
+		title: text(item.title) ?? text(item["itunes:title"]),
+	}));
+	const generatedSlugs = generateSlug
+		? drafts.map(({ link, guid, title }) => generateSlug({ link, guid, title }))
+		: titleSlugs(drafts);
+
+	const slugs = new Set<string>();
+
+	const showDescription =
+		text(channel.description) ?? text(channel["itunes:summary"]) ?? "";
+	const show: PodcastShow = {
+		title: text(channel.title),
+		summary: toSummary(showDescription),
+		description: sanitizeNotes(showDescription, sanitize),
+		link: text(channel.link),
+		image: channelImage,
+		author: text(channel["itunes:author"]),
+		language: text(channel.language),
+		copyright: text(channel.copyright),
+		categories: [...new Set(categoryNames(channel["itunes:category"]))],
+		type: text(channel["itunes:type"])?.toLowerCase(),
+		explicit: toBoolean(text(channel["itunes:explicit"])),
+	};
+
+	const episodes = drafts.map(({ item, link, guid, title }, i) => {
+		if (!guid) throw new Error(`Episode "${title}" has no guid`);
+
+		const slug = generatedSlugs[i];
+		if (!slug) {
+			throw new Error(
+				`generateSlug returned no slug for episode "${title ?? guid}" with link "${link}"`,
+			);
+		}
+		if (slugs.has(slug)) {
+			throw new Error(`generateSlug returned the slug "${slug}" twice`);
+		}
+		slugs.add(slug);
+
+		const description =
+			text(item.description) ?? text(item["itunes:summary"]) ?? "";
+		const content = text(item["content:encoded"]) ?? "";
+		const notes = content.length > description.length ? content : description;
+		const chaptersUrl = attr(item["podcast:chapters"], "url");
+
+		return {
+			slug,
+			guid,
+			title,
+			link,
+			pubDate: text(item.pubDate),
+			season: toNumber(text(item["itunes:season"])),
+			episode: toNumber(text(item["itunes:episode"])),
+			episodeType: text(item["itunes:episodeType"])?.toLowerCase(),
+			explicit: toBoolean(text(item["itunes:explicit"])),
+			audio: {
+				url: attr(item.enclosure, "url"),
+				type: attr(item.enclosure, "type"),
+				length: toNumber(attr(item.enclosure, "length")),
+			},
+			transcripts: toTranscripts(item["podcast:transcript"]),
+			chapters: chaptersUrl
+				? { url: chaptersUrl, type: attr(item["podcast:chapters"], "type") }
+				: undefined,
+			durationSeconds: toSeconds(text(item["itunes:duration"])),
+			image: attr(item["itunes:image"], "href") ?? channelImage,
+			summary: toSummary(description || content),
+			html: sanitizeNotes(notes, sanitize),
+		};
+	});
+
+	return { show, episodes };
+};

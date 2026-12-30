@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from "astro:content";
+import Player from "../../components/Player.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+	const episodes = await getCollection("friendsAtTheTable");
+	return episodes.map((episode) => ({
+		params: { id: episode.id },
+		props: { episode },
+	}));
+}
+
+const { episode } = Astro.props;
+const { title, image, minutes, season, episode: number } = episode.data;
+const { Content } = await render(episode);
+---
+
+<BaseLayout title={title}>
+	<img src={image} alt="" width="300" height="300" data-testid="cover" />
+	<p data-testid="details">
+		Season {season}, episode {number}, {minutes} minutes
+	</p>
+	<Player episode={episode} />
+	<article data-testid="show-notes">
+		<Content />
+	</article>
+</BaseLayout>

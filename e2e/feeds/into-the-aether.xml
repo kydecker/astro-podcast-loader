@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="/stylesheet.css" type="text/css"?>
+<?xml-stylesheet href="data:text/css,%3Aroot%7B--art%3Aurl%28%22https%3A%2F%2Fimg.transistorcdn.com%2FOPf_hb_MM4Xel8KugPGvPyBHGJsRE8gzy8oekD7ceM0%2Frs%3Afill%3A0%3A0%3A1%2Fw%3A400%2Fh%3A400%2Fq%3A60%2Fmb%3A500000%2FaHR0cHM6Ly9pbWct%2FdXBsb2FkLXByb2R1%2FY3Rpb24udHJhbnNp%2Fc3Rvci5mbS85NGUz%2FOTZhODEwZmJjYjY4%2FYWI2NGE4NjZkN2Nl%2FYzFlZi5qcGc.webp%22%29%3B--art-scale%3A1%7D" type="text/css"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0">
+  <channel>
+    <atom:link rel="self" type="application/rss+xml" href="https://feeds.transistor.fm/intotheaether" title="MP3 Audio"/>
+    <atom:link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+    <podcast:podping usesPodping="true"/>
+    <title>Into the Aether - A Low Key Video Game Podcast</title>
+    <link>https://intothecast.online</link>
+    <generator>Transistor (https://transistor.fm)</generator>
+    <itunes:new-feed-url>https://feeds.transistor.fm/intotheaether</itunes:new-feed-url>
+    <description>A low key video game podcast by Stephen Hilger and Brendon Bigley. Produced by AJ Fillari!</description>
+    <copyright>Into the Aether Podcast LLC</copyright>
+    <podcast:guid>7c4766d4-27a1-5049-9fc1-26da799a3342</podcast:guid>
+    <podcast:funding url="https://patreon.com/intothecast">Support this podcast on Patreon</podcast:funding>
+    <language>en</language>
+    <pubDate>Tue, 29 Dec 2026 21:56:57 -0500</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:57:04 -0500</lastBuildDate>
+    <image>
+      <url>https://img.transistorcdn.com/C84RPM7o2in6dC0OngMmTSRq1NmKgS3RBydX3bUWARQ/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS85NGUz/OTZhODEwZmJjYjY4/YWI2NGE4NjZkN2Nl/YzFlZi5qcGc.jpg</url>
+      <title>Into the Aether - A Low Key Video Game Podcast</title>
+      <link>https://intothecast.online</link>
+    </image>
+    <itunes:category text="Leisure">
+      <itunes:category text="Video Games"/>
+    </itunes:category>
+    <itunes:category text="Leisure">
+      <itunes:category text="Games"/>
+    </itunes:category>
+    <itunes:type>episodic</itunes:type>
+    <itunes:author>Stephen Hilger + Brendon Bigley</itunes:author>
+    <itunes:image href="https://img.transistorcdn.com/C84RPM7o2in6dC0OngMmTSRq1NmKgS3RBydX3bUWARQ/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS85NGUz/OTZhODEwZmJjYjY4/YWI2NGE4NjZkN2Nl/YzFlZi5qcGc.jpg"/>
+    <itunes:summary>A low key video game podcast by Stephen Hilger and Brendon Bigley. Produced by AJ Fillari!</itunes:summary>
+    <itunes:subtitle>A low key video game podcast by Stephen Hilger and Brendon Bigley.</itunes:subtitle>
+    <itunes:keywords>video games, gaming, hobbies, games</itunes:keywords>
+    <itunes:complete>No</itunes:complete>
+    <itunes:explicit>No</itunes:explicit>
+    <item>
+      <title>Tingle Kiwami (feat. Sea of Stars, Metroid Prime Remastered, Octopath Traveler II)</title>
+      <itunes:season>5</itunes:season>
+      <podcast:season>5</podcast:season>
+      <itunes:episode>33</itunes:episode>
+      <podcast:episode>33</podcast:episode>
+      <itunes:title>Tingle Kiwami (feat. Sea of Stars, Metroid Prime Remastered, Octopath Traveler II)</itunes:title>
+      <itunes:episodeType>full</itunes:episodeType>
+      <guid isPermaLink="false">900988e2-da7d-47d5-a15f-da093cfdc451</guid>
+      <link>https://intothecast.transistor.fm/episodes/5299df35-ffc2-4dab-b001-859ddf80dd02</link>
+      <description><![CDATA[<p>Oh man, as a huge fan of Tingle, let me tell you about Tingle Kiwami - it's a game that puts our favorite little green freak right smack in the middle of the Yakuza universe! And let me tell you, it's incredible! The world is super colorful and whimsical, and Tingle's unique personality and magical powers make the game feel like a fresh take on classic Yakuza gameplay. I had a blast using Tingle's dance moves to make friends, solve puzzles, and take down bad guys. Plus, the story is full of bloody twists and turns that kept me hooked, and the graphics and sound are totally on point. </p>]]></description>
+      <content:encoded><![CDATA[<p>Oh man, as a huge fan of Tingle, let me tell you about Tingle Kiwami - it's a game that puts our favorite little green freak right smack in the middle of the Yakuza universe! And let me tell you, it's incredible! The world is super colorful and whimsical, and Tingle's unique personality and magical powers make the game feel like a fresh take on classic Yakuza gameplay. I had a blast using Tingle's dance moves to make friends, solve puzzles, and take down bad guys. Plus, the story is full of bloody twists and turns that kept me hooked, and the graphics and sound are totally on point. </p>]]></content:encoded>
+      <pubDate>Wed, 15 Feb 2023 03:01:00 -0500</pubDate>
+      <author>Stephen Hilger + Brendon Bigley</author>
+      <enclosure url="https://media.transistor.fm/8c4ca7a4/f979bf1d.mp3" length="79769936" type="audio/mpeg"/>
+      <itunes:author>Stephen Hilger + Brendon Bigley</itunes:author>
+      <itunes:image href="https://img.transistorcdn.com/K7dlbz2wiJ11_78HM4mJSci5FCykI-YYMw2HZAIRlC0/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS9lcGlz/b2RlLzEyMDUyMTkv/MTY3NjQzMzQwNC1h/cnR3b3JrLmpwZw.jpg"/>
+      <itunes:duration>4954</itunes:duration>
+      <itunes:explicit>No</itunes:explicit>
+      <podcast:transcript url="https://share.transistor.fm/s/8c4ca7a4/transcript.srt" type="application/x-subrip" rel="captions"/>
+      <podcast:chapters url="https://share.transistor.fm/s/8c4ca7a4/chapters.json" type="application/json+chapters"/>
+    </item>
+  </channel>
+</rss>

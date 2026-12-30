@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import EpisodeList from "../../components/EpisodeList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+	const episodes = await getCollection("friendsAtTheTable");
+	const seasons = Map.groupBy(episodes, ({ data }) => data.season);
+	return [...seasons].map(([season, episodes]) => ({
+		params: { season: String(season) },
+		props: {
+			episodes: episodes.sort(
+				(a, b) => (a.data.episode ?? 0) - (b.data.episode ?? 0),
+			),
+		},
+	}));
+}
+
+const { season } = Astro.params;
+const { episodes } = Astro.props;
+---
+
+<BaseLayout title={`Season ${season}`}>
+	<EpisodeList episodes={episodes} />
+</BaseLayout>

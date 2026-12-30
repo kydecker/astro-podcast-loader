@@ -1,0 +1,7 @@
+packages:
+  - "package"
+  - "e2e"
+
+allowBuilds:
+  sharp: true
+  simple-git-hooks: true
