@@ -1,5 +1,5 @@
-import { type RssItem, text } from "./feed.js";
 import type { Transcript } from "./parseFeed.js";
+import { type RssItem, text } from "./xml.js";
 
 /** An element's attribute, or the first if repeated. */
 export const attr = (value: unknown, name: string): string | undefined => {

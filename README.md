@@ -3,13 +3,14 @@
 `astro-podcast-loader` turns a podcast's RSS feed into an [Astro](https://astro.build) [content collection](https://docs.astro.build/en/guides/content-collections/).
 
 - Loads episodes from any podcast host with an RSS feed, with typed and validated data.
-- Includes the podcast's own details, such as its title, description and cover, with every episode.
+- Gets the podcast's own details, such as its title, description and cover, with `getShow`.
 - Sanitizes show notes, ready to display with `<Content />`.
 - Links to transcripts and chapters, if the feed has them.
 - Gets episodes from one or more podcasts, newest first, with `getEpisodes`.
 
-> [!NOTE]
-> This loader reads podcast data from the RSS feed of a third-party hosting platform. It doesn't create, host or manage a podcast. For that, use a platform like [Libsyn](https://libsyn.com), [Transistor](https://transistor.fm), [Buzzsprout](https://www.buzzsprout.com) or [Simplecast](https://www.simplecast.com), then give the loader the URL of your feed.
+> **Note:** This loader reads podcast data from the RSS feed of a third-party hosting platform. To create, host and manage a podcast, use a platform like [Libsyn](https://libsyn.com), [Transistor](https://transistor.fm), [Buzzsprout](https://www.buzzsprout.com) or [Simplecast](https://www.simplecast.com), then give the loader the URL of your feed.
+
+## Quick start
 
 To get started, install the package:
 
@@ -17,18 +18,18 @@ To get started, install the package:
 npm install astro-podcast-loader
 ```
 
-Then add your podcast's feed to a collection:
+Then use `podcastLoader` to load data from an RSS feed:
 
 ```ts
 // src/content.config.ts
 import { defineCollection } from "astro:content";
 import { podcastLoader } from "astro-podcast-loader";
 
-const episodes = defineCollection({
+const friendsAtTheTable = defineCollection({
   loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
 });
 
-export const collections = { episodes };
+export const collections = { friendsAtTheTable };
 ```
 
 [Read the docs](package/README.md) for more info.

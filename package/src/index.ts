@@ -1,18 +1,15 @@
 import type { Loader } from "astro/loaders";
+import { z } from "astro/zod";
+import type { StoredShow } from "./episodes.js";
 import { fetchFeed, type ParseFeedOptions, parseFeed } from "./parseFeed.js";
 import { type Sanitize, sanitizeDefaults } from "./sanitize.js";
-import { podcastEpisodeSchema } from "./schema.js";
+import { podcastEpisodeSchema, podcastShowSchema } from "./schema.js";
 
-export type {
-	GenerateSlugOptions,
-	ParseFeedOptions,
-	PodcastEpisode,
-	PodcastFeed,
-	PodcastShow,
-	Transcript,
-} from "./parseFeed.js";
+export type { PodcastCollection, Show } from "./episodes.js";
+export { getEpisodes, getShow } from "./episodes.js";
+export type { GenerateSlugOptions } from "./parseFeed.js";
 export type { Sanitize };
-export { fetchFeed, parseFeed, podcastEpisodeSchema, sanitizeDefaults };
+export { podcastEpisodeSchema, sanitizeDefaults };
 
 export interface PodcastLoaderOptions extends ParseFeedOptions {
 	/**
@@ -25,12 +22,20 @@ export interface PodcastLoaderOptions extends ParseFeedOptions {
 	url: string;
 }
 
-/** Fetches and parses a feed, naming its URL in any error. */
+/** Fetches and parses a feed and validates its show, naming its URL in any error. */
 const loadFeed = async (url: string, options: ParseFeedOptions) => {
 	try {
-		return parseFeed(await fetchFeed(url), options);
+		const { show, episodes } = parseFeed(await fetchFeed(url), options);
+		const storedShow: StoredShow = {
+			data: podcastShowSchema.parse(show),
+			html: show.html,
+		};
+		return { show: storedShow, episodes };
 	} catch (cause) {
-		const { message } = cause as Error;
+		const message =
+			cause instanceof z.ZodError
+				? z.prettifyError(cause)
+				: (cause as Error).message;
 		throw new Error(`Couldn't load ${url}: ${message}`, { cause });
 	}
 };
@@ -43,11 +48,11 @@ const loadFeed = async (url: string, options: ParseFeedOptions) => {
  * import { defineCollection } from "astro:content";
  * import { podcastLoader } from "astro-podcast-loader";
  *
- * const episodes = defineCollection({
+ * const friendsAtTheTable = defineCollection({
  * 	loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
  * });
  *
- * export const collections = { episodes };
+ * export const collections = { friendsAtTheTable };
  * ```
  * @example
  * ```ts
@@ -74,14 +79,16 @@ export function podcastLoader({
 			});
 
 			const entries = await Promise.all(
-				playable.map(async ({ html, ...episode }) => {
-					const id = episode.slug;
-					const data = { ...episode, show };
+				playable.map(async ({ html, ...data }, i) => {
+					const id = data.slug;
+					// A loader can't store data for a whole collection, so the first
+					// episode carries the show for getShow to find.
+					const rendered = i === 0 ? { html, metadata: { show } } : { html };
 					return {
 						id,
 						data: await parseData({ id, data }),
-						rendered: { html },
-						digest: generateDigest({ ...data, html }),
+						rendered,
+						digest: generateDigest({ ...data, rendered }),
 					};
 				}),
 			);

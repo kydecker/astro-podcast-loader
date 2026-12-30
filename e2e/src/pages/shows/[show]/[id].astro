@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import { getShow } from "astro-podcast-loader";
 import Player from "../../../components/Player.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getAllEpisodes } from "../../../lib/episodes";
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { episode } = Astro.props;
+const show = await getShow(episode.collection);
 const { transcripts, chapters } = episode.data;
 const transcript = transcripts.find(
 	({ type }) => type === "application/x-subrip",
@@ -21,7 +23,7 @@ const { Content } = await render(episode);
 ---
 
 <BaseLayout title={episode.data.title}>
-	<p data-testid="show">{episode.data.show.title}</p>
+	<p data-testid="show">{show.title}</p>
 	<Player episode={episode} />
 	{transcript && <a href={transcript.url}>Transcript</a>}
 	{chapters && <a href={chapters.url}>Chapters</a>}
