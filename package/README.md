@@ -51,16 +51,18 @@ Import these from `astro-podcast-loader`:
 
 `podcastLoader(options)` returns a loader for `defineCollection`. Each episode becomes one entry in the collection.
 
-| Option         | Type                                             | Description                                                                                 |
-| -------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `url`          | `string`                                         | The URL of the podcast's RSS feed. Required.                                                |
-| `generateSlug` | `({ link, guid, title }) => string \| undefined` | Generates each episode's slug. See [`generateSlug`](#generateslug).                         |
-| `sanitize`     | `object \| ((html) => string)`                   | Options for sanitize-html, or a function to use instead of it. See [`sanitize`](#sanitize). |
+| Option          | Type                                             | Description                                                                                                         |
+| --------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `url`           | `string`                                         | The URL of the podcast's RSS feed. Required.                                                                        |
+| `generateSlug`  | `({ link, guid, title }) => string \| undefined` | Generates each episode's slug. See [`generateSlug`](#generateslug).                                                 |
+| `sanitize`      | `object \| ((html) => string)`                   | Options for sanitize-html, or a function to use instead of it. See [`sanitize`](#sanitize).                         |
+| `summaryLength` | `number`                                         | The length at which a summary stops, in characters. The paragraph that reaches it is kept whole. Defaults to `200`. |
 
 The build fails, with a message saying why, if:
 
 - the feed can't be fetched, isn't RSS or has no title
 - an episode is missing a guid, title or valid date, or its audio URL is invalid
+- two episodes have the same guid
 - `generateSlug` returns the same slug twice, or no slug
 
 Episodes without an audio file are skipped with a warning.
@@ -106,7 +108,7 @@ This is part of what `getEntry("friendsAtTheTable", "perpetua-prelude-01")` retu
 | `transcripts`     | `{ url, type?, language?, rel? }[]` | Links to transcripts, often the same one in several formats. `rel` is `"captions"` for those with timings. |
 | `chapters`        | `{ url, type? }?`                   | A link to a JSON file of chapters.                                                                         |
 | `cover`           | `string?`                           | The URL of the episode's cover, or the show's if it has none.                                              |
-| `summary`         | `string`                            | The opening paragraphs as plain text, up to the end of the paragraph that passes 200 characters.           |
+| `summary`         | `string`                            | The opening paragraphs as plain text. Set how long it is with [`summaryLength`](#podcastloader).           |
 
 Fields marked `?` are `undefined` when the feed leaves them out, or when a URL isn't a valid `http` or `https` address. Audio, covers, transcripts and chapters are links to files on your podcast host.
 
@@ -264,49 +266,43 @@ The default options for [`sanitize`](#sanitize), to add to or filter. They're sa
 
 To build a custom loader or read a feed yourself, import these from `astro-podcast-loader/feed`:
 
-| Export                                    | Description                                          |
-| ----------------------------------------- | ---------------------------------------------------- |
-| [`fetchFeed`](#fetchfeed)                 | Fetches a feed's XML.                                |
-| [`parseFeed`](#parsefeed)                 | Parses a feed's XML into a show and its episodes.    |
-| [`podcastShowSchema`](#podcastshowschema) | The schema of a show's details.                      |
-| [`parseXml`](#parsexml)                   | Parses a feed's XML, keeping its original structure. |
-| [`text`](#text)                           | Gets the text of an element from `parseXml`.         |
+| Export                  | Description                                          |
+| ----------------------- | ---------------------------------------------------- |
+| [`loadFeed`](#loadfeed) | Fetches and parses a feed, and validates its show.   |
+| [`parseXml`](#parsexml) | Parses a feed's XML, keeping its original structure. |
+| [`text`](#text)         | Gets the text of an element from `parseXml`.         |
 
-### `fetchFeed`
+### `loadFeed`
 
-`fetchFeed(url)` fetches a feed's XML as a string. It throws an error if the response isn't successful.
+`loadFeed(url, options?)` fetches and parses a feed, and validates its show. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`. Errors include the feed's URL.
 
-```ts
-import { fetchFeed } from "astro-podcast-loader/feed";
-
-const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
-```
-
-### `parseFeed`
-
-`parseFeed(xml, options?)` parses a feed's XML. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`.
+Use it to combine episodes with other data in a custom loader:
 
 ```ts
-import { parseFeed } from "astro-podcast-loader/feed";
+import { loadFeed } from "astro-podcast-loader/feed";
 
-const { show, episodes } = parseFeed(xml);
+const { show, episodes } = await loadFeed(
+  "https://friendsatthetable.libsyn.com/rss",
+);
+const withImages = episodes.map((episode) => ({
+  ...episode,
+  hasImages: episode.html.includes("<img"),
+}));
 ```
 
-`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`. Validate the data with [`podcastEpisodeSchema`](#podcastepisodeschema) and [`podcastShowSchema`](#podcastshowschema).
+`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`.
 
-### `podcastShowSchema`
-
-The Zod schema of a show's details, to validate the `show` from `parseFeed`:
-
-```ts
-const data = podcastShowSchema.parse(show);
-```
+Episodes aren't validated, so that you can change them first. Validate them with [`podcastEpisodeSchema`](#podcastepisodeschema), or a schema that extends it.
 
 ### `parseXml`
 
 `parseXml(xml)` parses a feed's XML into an object with its original element names, to read any field in the feed. Attributes start with `@_`, and `item` is always an array.
 
 ```ts
+import { parseXml, text } from "astro-podcast-loader/feed";
+
+const response = await fetch("https://friendsatthetable.libsyn.com/rss");
+const xml = await response.text();
 const [latest] = parseXml(xml).rss.channel.item;
 ```
 
@@ -320,7 +316,7 @@ text(latest.title); // "Perpetua Prelude 01"
 
 ### Feed types
 
-`ParseFeedOptions`, `PodcastFeed`, `PodcastShow`, `PodcastEpisode`, `Transcript` and `RssItem`.
+`ParseFeedOptions`, `LoadedFeed`, `PodcastEpisode`, `Transcript` and `RssItem`.
 
 ## License
 

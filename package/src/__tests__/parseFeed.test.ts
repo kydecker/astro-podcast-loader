@@ -6,6 +6,7 @@ import {
 	feedXml,
 	type Item,
 	PRELUDE_01,
+	PRELUDE_02,
 } from "./fixtures.js";
 
 const parseEpisodes = (xml: string, options?: ParseFeedOptions) =>
@@ -200,6 +201,24 @@ describe("parseFeed", () => {
 			).toBe(`Short opening. ${long}`);
 		});
 
+		it.each([
+			[0, "One."],
+			[4, "One."],
+			[5, "One. Two."],
+			[Number.POSITIVE_INFINITY, "One. Two. Three."],
+		])("stops at a summaryLength of %d", (summaryLength, expected) => {
+			const html = "<p>One.</p><p>Two.</p><p>Three.</p>";
+			const { show, episodes } = parseFeed(
+				feedXml(
+					[{ ...PRELUDE_01, description: html }],
+					`<description><![CDATA[${html}]]></description>`,
+				),
+				{ summaryLength },
+			);
+			expect(episodes[0]?.summary).toBe(expected);
+			expect(show.summary).toBe(expected);
+		});
+
 		it("comes from the description, falling back to the encoded content", () => {
 			const content = "<p>Full notes.</p>";
 			expect(parseOne({ description: "Short.", content }).summary).toBe(
@@ -306,6 +325,13 @@ describe("parseFeed", () => {
 	it("rejects a missing guid", () => {
 		expect(() => parseOne({ guid: undefined })).toThrow(
 			'Episode "Perpetua Prelude 01" has no guid',
+		);
+	});
+
+	it("rejects a repeated guid", () => {
+		const xml = feedXml([{ ...PRELUDE_02, guid: PRELUDE_01.guid }, PRELUDE_01]);
+		expect(() => parseFeed(xml)).toThrow(
+			`Two episodes have the guid "${PRELUDE_01.guid}"`,
 		);
 	});
 

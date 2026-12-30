@@ -1,5 +1,8 @@
+import sanitizeHtml from "sanitize-html";
 import { describe, expect, it, vi } from "vitest";
-import { sanitizeDefaults, sanitizeNotes } from "../sanitize.js";
+import { sanitizeDefaults, sanitizeNotes, toSummary } from "../sanitize.js";
+
+vi.mock("sanitize-html", { spy: true });
 
 describe("sanitizeNotes", () => {
 	it("removes scripts, styles and unsafe URLs by default", () => {
@@ -40,5 +43,14 @@ describe("sanitizeNotes", () => {
 		const sanitize = vi.fn(() => "custom");
 		expect(sanitizeNotes("<p>A</p>", sanitize)).toBe("custom");
 		expect(sanitize).toHaveBeenCalledExactlyOnceWith("<p>A</p>");
+	});
+});
+
+describe("toSummary", () => {
+	it("passes on errors from sanitize-html", () => {
+		vi.mocked(sanitizeHtml).mockImplementationOnce(() => {
+			throw new Error("Failed to parse");
+		});
+		expect(() => toSummary("<p>A</p>")).toThrow("Failed to parse");
 	});
 });

@@ -1,4 +1,4 @@
-import { type Sanitize, sanitizeNotes, toParagraphs } from "./sanitize.js";
+import { type Sanitize, sanitizeNotes, toSummary } from "./sanitize.js";
 import {
 	attr,
 	categoryNames,
@@ -43,6 +43,17 @@ export interface ParseFeedOptions {
 	 * ```
 	 */
 	sanitize?: Sanitize;
+	/**
+	 * The length at which a summary stops, in characters.
+	 * The paragraph that reaches it is kept whole.
+	 * @default 200
+	 * @example
+	 * ```ts
+	 * // Only the first paragraph
+	 * summaryLength: 0
+	 * ```
+	 */
+	summaryLength?: number;
 }
 
 /** A show, before validation. */
@@ -110,32 +121,6 @@ export interface PodcastEpisode {
 	html: string;
 }
 
-const SUMMARY_LENGTH = 200;
-
-const toSummary = (html: string): string => {
-	let summary = "";
-	for (const paragraph of toParagraphs(html)) {
-		if (summary.length >= SUMMARY_LENGTH) break;
-		summary = summary ? `${summary} ${paragraph}` : paragraph;
-	}
-	return summary;
-};
-
-/**
- * Fetches a feed's XML, throwing if the response isn't successful.
- * @example
- * ```ts
- * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
- * ```
- */
-export const fetchFeed = async (url: string): Promise<string> => {
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
-	}
-	return response.text();
-};
-
 /** Text in lowercase, with hyphens for spaces and no punctuation. */
 const slugify = (value = ""): string =>
 	value
@@ -161,13 +146,13 @@ const titleSlugs = (items: GenerateSlugOptions[]): string[] => {
  * Parses a podcast feed's XML into its show and episodes, without validating them.
  * @example
  * ```ts
- * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
+ * const xml = await readFile("feed.xml", "utf8");
  * const { show, episodes } = parseFeed(xml);
  * ```
  */
 export const parseFeed = (
 	xml: string,
-	{ generateSlug, sanitize }: ParseFeedOptions = {},
+	{ generateSlug, sanitize, summaryLength }: ParseFeedOptions = {},
 ): PodcastFeed => {
 	const channel = parseXml(xml).rss?.channel;
 	if (!channel) throw new Error("Not an RSS feed: no <channel> found");
@@ -185,13 +170,14 @@ export const parseFeed = (
 		? drafts.map(({ link, guid, title }) => generateSlug({ link, guid, title }))
 		: titleSlugs(drafts);
 
+	const guids = new Set<string>();
 	const slugs = new Set<string>();
 
 	const showDescription =
 		text(channel.description) ?? text(channel["itunes:summary"]) ?? "";
 	const show: PodcastShow = {
 		title: text(channel.title),
-		summary: toSummary(showDescription),
+		summary: toSummary(showDescription, summaryLength),
 		html: sanitizeNotes(showDescription, sanitize),
 		link: text(channel.link),
 		cover: showCover,
@@ -205,6 +191,9 @@ export const parseFeed = (
 
 	const episodes = drafts.map(({ item, link, guid, title }, i) => {
 		if (!guid) throw new Error(`Episode "${title}" has no guid`);
+		if (guids.has(guid))
+			throw new Error(`Two episodes have the guid "${guid}"`);
+		guids.add(guid);
 
 		const slug = generatedSlugs[i];
 		if (!slug) {
@@ -244,7 +233,7 @@ export const parseFeed = (
 				? { url: chaptersUrl, type: attr(item["podcast:chapters"], "type") }
 				: undefined,
 			cover: attr(item["itunes:image"], "href") ?? showCover,
-			summary: toSummary(description || content),
+			summary: toSummary(description || content, summaryLength),
 			html: sanitizeNotes(notes, sanitize),
 		};
 	});
