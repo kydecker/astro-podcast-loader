@@ -219,15 +219,9 @@ importers:
       '@types/sanitize-html':
         specifier: ^2.16.2
         version: 2.16.2
-      entities:
-        specifier: ^9.0.0
-        version: 9.0.0
       fast-xml-parser:
         specifier: ^5.11.2
         version: 5.12.2
-      github-slugger:
-        specifier: ^2.0.0
-        version: 2.0.0
       sanitize-html:
         specifier: ^2.18.1
         version: 2.19.0

@@ -1,4 +1,3 @@
-import { decodeHTML } from "entities";
 import sanitizeHtml, { type IOptions } from "sanitize-html";
 
 /** Options for sanitize-html, or a function whose output is used as is. */
@@ -34,6 +33,10 @@ const INLINE_TAGS = "a b code em font i s small span strong sub sup u".split(
 	" ",
 );
 
+/** Undoes the escaping of text by sanitize-html. */
+const unescapeText = (text: string): string =>
+	text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+
 /** The paragraphs of some HTML as plain text, without headings. */
 export const toParagraphs = (html: string): string[] => {
 	let content = "";
@@ -47,7 +50,7 @@ export const toParagraphs = (html: string): string[] => {
 		onOpenTag: separate,
 		onCloseTag: separate,
 		textFilter: (text) => {
-			content += decodeHTML(text);
+			content += unescapeText(text);
 			return "";
 		},
 	});

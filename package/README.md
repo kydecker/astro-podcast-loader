@@ -29,7 +29,7 @@ import { defineCollection } from "astro:content";
 import { podcastLoader } from "astro-podcast-loader";
 
 const episodes = defineCollection({
-	loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
+  loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
 });
 
 export const collections = { episodes };
@@ -45,18 +45,18 @@ The collection has one entry for each episode in the feed. This is part of what 
 
 ```js
 {
-	id: "perpetua-prelude-01",
-	data: {
-		title: "Perpetua Prelude 01",
-		pubDate: new Date("2025-03-13T23:17:00.000Z"),
-		season: 9,
-		episode: 1,
-		durationSeconds: 5125,
-		audio: { url: "https://traffic.libsyn.com/…", type: "audio/mpeg" },
-		summary: "A CLOCK STRIKES. A BELL RINGS. Welcome to Perpetua: Prelude, …",
-		show: { title: "Friends at the Table", type: "serial" },
-	},
-	rendered: { html: "<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> …" },
+  id: "perpetua-prelude-01",
+  data: {
+    title: "Perpetua Prelude 01",
+    pubDate: new Date("2025-03-13T23:17:00.000Z"),
+    season: 9,
+    episode: 1,
+    durationSeconds: 5125,
+    audio: { url: "https://traffic.libsyn.com/…", type: "audio/mpeg" },
+    summary: "A CLOCK STRIKES. A BELL RINGS. Welcome to Perpetua: Prelude, …",
+    show: { title: "Friends at the Table", type: "serial" },
+  },
+  rendered: { html: "<p><em>A CLOCK STRIKES. A BELL RINGS.</em></p> …" },
 }
 ```
 
@@ -120,17 +120,15 @@ const episodes = await getEpisodes("episodes");
 ---
 
 <ul>
-	{
-		episodes.map(({ id, data }) => (
-			<li>
-				<a href={`/episodes/${id}`}>{data.title}</a>
-				<time datetime={data.pubDate.toISOString()}>
-					{data.pubDate.toLocaleDateString("en", { dateStyle: "long" })}
-				</time>
-				<p>{data.summary}</p>
-			</li>
-		))
-	}
+  {episodes.map(({ id, data }) => (
+    <li>
+      <a href={`/episodes/${id}`}>{data.title}</a>
+      <time datetime={data.pubDate.toISOString()}>
+        {data.pubDate.toLocaleDateString("en", { dateStyle: "long" })}
+      </time>
+      <p>{data.summary}</p>
+    </li>
+  ))}
 </ul>
 ```
 
@@ -138,8 +136,8 @@ The latest episode is `episodes[0]`. To list only some episodes, pass a filter:
 
 ```ts
 const bonus = await getEpisodes(
-	"episodes",
-	({ data }) => data.episodeType === "bonus",
+  "episodes",
+  ({ data }) => data.episodeType === "bonus",
 );
 ```
 
@@ -153,11 +151,11 @@ Generate a page for each episode, with its show notes in `<Content />`:
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-	const episodes = await getCollection("episodes");
-	return episodes.map((episode) => ({
-		params: { id: episode.id },
-		props: { episode },
-	}));
+  const episodes = await getCollection("episodes");
+  return episodes.map((episode) => ({
+    params: { id: episode.id },
+    props: { episode },
+  }));
 }
 
 const { episode } = Astro.props;
@@ -205,7 +203,7 @@ const { show } = episode.data;
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
-	episode: CollectionEntry<"episodes">;
+  episode: CollectionEntry<"episodes">;
 }
 
 const { title, audio, durationSeconds } = Astro.props.episode.data;
@@ -229,12 +227,12 @@ Some podcast hosts add transcripts and chapters to the feed, as links to files. 
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
-	episode: CollectionEntry<"episodes">;
+  episode: CollectionEntry<"episodes">;
 }
 
 interface Chapter {
-	startTime: number;
-	title?: string;
+  startTime: number;
+  title?: string;
 }
 
 const { transcripts, chapters } = Astro.props.episode.data;
@@ -242,21 +240,19 @@ const transcript = transcripts.find(({ type }) => type === "text/html");
 
 let list: Chapter[] = [];
 if (chapters) {
-	const response = await fetch(chapters.url);
-	if (response.ok) list = (await response.json()).chapters;
+  const response = await fetch(chapters.url);
+  if (response.ok) list = (await response.json()).chapters;
 }
 ---
 
 {transcript && <a href={transcript.url}>Transcript</a>}
 <ol>
-	{
-		list.map(({ startTime, title }) => (
-			<li>
-				{Math.floor(startTime / 60)}:
-				{String(Math.floor(startTime % 60)).padStart(2, "0")} {title}
-			</li>
-		))
-	}
+  {list.map(({ startTime, title }) => (
+    <li>
+      {Math.floor(startTime / 60)}:
+      {String(Math.floor(startTime % 60)).padStart(2, "0")} {title}
+    </li>
+  ))}
 </ol>
 ```
 
@@ -273,7 +269,7 @@ import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 
 interface Props {
-	episode: CollectionEntry<"episodes">;
+  episode: CollectionEntry<"episodes">;
 }
 
 const { image } = Astro.props.episode.data;
@@ -289,7 +285,7 @@ Astro only resizes remote images you allow. Without this, `<Image />` links to t
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-	image: { remotePatterns: [{ protocol: "https" }] },
+  image: { remotePatterns: [{ protocol: "https" }] },
 });
 ```
 
@@ -307,11 +303,11 @@ import { defineCollection } from "astro:content";
 import { podcastLoader } from "astro-podcast-loader";
 
 const friendsAtTheTable = defineCollection({
-	loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
+  loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
 });
 
 const sideStory = defineCollection({
-	loader: podcastLoader({ url: "https://feeds.libsyn.com/574115/rss" }),
+  loader: podcastLoader({ url: "https://feeds.libsyn.com/574115/rss" }),
 });
 
 export const collections = { friendsAtTheTable, sideStory };
@@ -332,11 +328,11 @@ import { render } from "astro:content";
 import { getEpisodes } from "astro-podcast-loader/episodes";
 
 export async function getStaticPaths() {
-	const episodes = await getEpisodes(["friendsAtTheTable", "sideStory"]);
-	return episodes.map((episode) => ({
-		params: { show: episode.collection, id: episode.id },
-		props: { episode },
-	}));
+  const episodes = await getEpisodes(["friendsAtTheTable", "sideStory"]);
+  return episodes.map((episode) => ({
+    params: { show: episode.collection, id: episode.id },
+    props: { episode },
+  }));
 }
 
 const { episode } = Astro.props;
@@ -370,21 +366,21 @@ This removes tables, turns `<h1>` into `<h2>` so the page title is the only `<h1
 import { podcastLoader, sanitizeDefaults } from "astro-podcast-loader";
 
 podcastLoader({
-	url: "https://friendsatthetable.libsyn.com/rss",
-	sanitize: {
-		allowedTags: sanitizeDefaults.allowedTags.filter((tag) => tag !== "table"),
-		transformTags: {
-			h1: "h2",
-			a: (tagName, attribs) => ({
-				tagName,
-				attribs: { ...attribs, target: "_blank" },
-			}),
-			img: (tagName, attribs) => ({
-				tagName,
-				attribs: { ...attribs, src: `${attribs.src}?width=1200` },
-			}),
-		},
-	},
+  url: "https://friendsatthetable.libsyn.com/rss",
+  sanitize: {
+    allowedTags: sanitizeDefaults.allowedTags.filter((tag) => tag !== "table"),
+    transformTags: {
+      h1: "h2",
+      a: (tagName, attribs) => ({
+        tagName,
+        attribs: { ...attribs, target: "_blank" },
+      }),
+      img: (tagName, attribs) => ({
+        tagName,
+        attribs: { ...attribs, src: `${attribs.src}?width=1200` },
+      }),
+    },
+  },
 });
 ```
 
@@ -410,8 +406,8 @@ If your feed links each episode to its own page, you can use the last segment of
 import { podcastLoader } from "astro-podcast-loader";
 
 podcastLoader({
-	url: "https://friendsatthetable.libsyn.com/rss",
-	generateSlug: ({ link }) => link?.split("/").filter(Boolean).at(-1),
+  url: "https://friendsatthetable.libsyn.com/rss",
+  generateSlug: ({ link }) => link?.split("/").filter(Boolean).at(-1),
 });
 ```
 
@@ -429,8 +425,8 @@ import { z } from "astro/zod";
 import { podcastEpisodeSchema, podcastLoader } from "astro-podcast-loader";
 
 const mediaClubPlus = defineCollection({
-	loader: podcastLoader({ url: "https://feeds.libsyn.com/484704/rss" }),
-	schema: podcastEpisodeSchema.extend({ season: z.number() }),
+  loader: podcastLoader({ url: "https://feeds.libsyn.com/484704/rss" }),
+  schema: podcastEpisodeSchema.extend({ season: z.number() }),
 });
 ```
 

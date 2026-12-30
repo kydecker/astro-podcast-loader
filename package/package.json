@@ -52,9 +52,7 @@
 	},
 	"dependencies": {
 		"@types/sanitize-html": "^2.16.2",
-		"entities": "^9.0.0",
 		"fast-xml-parser": "^5.11.2",
-		"github-slugger": "^2.0.0",
 		"sanitize-html": "^2.18.1"
 	},
 	"devDependencies": {
