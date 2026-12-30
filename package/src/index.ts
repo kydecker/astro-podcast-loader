@@ -61,6 +61,7 @@ const loadFeed = async (url: string, options: ParseFeedOptions) => {
  * 	url: "https://friendsatthetable.libsyn.com/rss",
  * 	generateSlug: ({ link }) => link?.split("/").filter(Boolean).at(-1),
  * 	sanitize: { allowedTags: ["p", "a", "em", "strong"] },
+ * 	summaryLength: 500,
  * });
  * ```
  */

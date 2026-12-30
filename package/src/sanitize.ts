@@ -37,13 +37,11 @@ const INLINE_TAGS = "a b code em font i s small span strong sub sup u".split(
 const unescapeText = (text: string): string =>
 	text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 
-const SUMMARY_LENGTH = 200;
-
 /** Thrown to stop sanitize-html once a summary is long enough. */
 const SUMMARY_DONE = Symbol("summary done");
 
 /** The opening paragraphs of some HTML as plain text, without headings. */
-export const toSummary = (html: string): string => {
+export const toSummary = (html: string, minLength = 200): string => {
 	let summary = "";
 	let content = "";
 	const endParagraph = () => {
@@ -51,7 +49,7 @@ export const toSummary = (html: string): string => {
 		content = "";
 		if (!paragraph) return;
 		summary = summary ? `${summary} ${paragraph}` : paragraph;
-		if (summary.length >= SUMMARY_LENGTH) throw SUMMARY_DONE;
+		if (summary.length >= minLength) throw SUMMARY_DONE;
 	};
 	const separate = (tag: string) => {
 		if (tag === "p" || HEADINGS.includes(tag)) endParagraph();

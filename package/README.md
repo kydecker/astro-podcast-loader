@@ -51,11 +51,12 @@ Import these from `astro-podcast-loader`:
 
 `podcastLoader(options)` returns a loader for `defineCollection`. Each episode becomes one entry in the collection.
 
-| Option         | Type                                             | Description                                                                                 |
-| -------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `url`          | `string`                                         | The URL of the podcast's RSS feed. Required.                                                |
-| `generateSlug` | `({ link, guid, title }) => string \| undefined` | Generates each episode's slug. See [`generateSlug`](#generateslug).                         |
-| `sanitize`     | `object \| ((html) => string)`                   | Options for sanitize-html, or a function to use instead of it. See [`sanitize`](#sanitize). |
+| Option          | Type                                             | Description                                                                                                         |
+| --------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `url`           | `string`                                         | The URL of the podcast's RSS feed. Required.                                                                        |
+| `generateSlug`  | `({ link, guid, title }) => string \| undefined` | Generates each episode's slug. See [`generateSlug`](#generateslug).                                                 |
+| `sanitize`      | `object \| ((html) => string)`                   | Options for sanitize-html, or a function to use instead of it. See [`sanitize`](#sanitize).                         |
+| `summaryLength` | `number`                                         | The length at which a summary stops, in characters. The paragraph that reaches it is kept whole. Defaults to `200`. |
 
 The build fails, with a message saying why, if:
 
@@ -107,7 +108,7 @@ This is part of what `getEntry("friendsAtTheTable", "perpetua-prelude-01")` retu
 | `transcripts`     | `{ url, type?, language?, rel? }[]` | Links to transcripts, often the same one in several formats. `rel` is `"captions"` for those with timings. |
 | `chapters`        | `{ url, type? }?`                   | A link to a JSON file of chapters.                                                                         |
 | `cover`           | `string?`                           | The URL of the episode's cover, or the show's if it has none.                                              |
-| `summary`         | `string`                            | The opening paragraphs as plain text, up to the end of the paragraph that passes 200 characters.           |
+| `summary`         | `string`                            | The opening paragraphs as plain text. Set how long it is with [`summaryLength`](#podcastloader).           |
 
 Fields marked `?` are `undefined` when the feed leaves them out, or when a URL isn't a valid `http` or `https` address. Audio, covers, transcripts and chapters are links to files on your podcast host.
 

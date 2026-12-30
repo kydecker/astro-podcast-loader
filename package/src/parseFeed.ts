@@ -43,6 +43,17 @@ export interface ParseFeedOptions {
 	 * ```
 	 */
 	sanitize?: Sanitize;
+	/**
+	 * The length at which a summary stops, in characters.
+	 * The paragraph that reaches it is kept whole.
+	 * @default 200
+	 * @example
+	 * ```ts
+	 * // Only the first paragraph
+	 * summaryLength: 0
+	 * ```
+	 */
+	summaryLength?: number;
 }
 
 /** A show, before validation. */
@@ -156,7 +167,7 @@ const titleSlugs = (items: GenerateSlugOptions[]): string[] => {
  */
 export const parseFeed = (
 	xml: string,
-	{ generateSlug, sanitize }: ParseFeedOptions = {},
+	{ generateSlug, sanitize, summaryLength }: ParseFeedOptions = {},
 ): PodcastFeed => {
 	const channel = parseXml(xml).rss?.channel;
 	if (!channel) throw new Error("Not an RSS feed: no <channel> found");
@@ -181,7 +192,7 @@ export const parseFeed = (
 		text(channel.description) ?? text(channel["itunes:summary"]) ?? "";
 	const show: PodcastShow = {
 		title: text(channel.title),
-		summary: toSummary(showDescription),
+		summary: toSummary(showDescription, summaryLength),
 		html: sanitizeNotes(showDescription, sanitize),
 		link: text(channel.link),
 		cover: showCover,
@@ -237,7 +248,7 @@ export const parseFeed = (
 				? { url: chaptersUrl, type: attr(item["podcast:chapters"], "type") }
 				: undefined,
 			cover: attr(item["itunes:image"], "href") ?? showCover,
-			summary: toSummary(description || content),
+			summary: toSummary(description || content, summaryLength),
 			html: sanitizeNotes(notes, sanitize),
 		};
 	});
