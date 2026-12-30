@@ -1,3 +1,5 @@
+export type { LoadedFeed } from "./loadFeed.js";
+export { loadFeed } from "./loadFeed.js";
 export type {
 	ParseFeedOptions,
 	PodcastEpisode,
@@ -5,7 +7,6 @@ export type {
 	PodcastShow,
 	Transcript,
 } from "./parseFeed.js";
-export { fetchFeed, parseFeed } from "./parseFeed.js";
-export { podcastShowSchema } from "./schema.js";
+export { parseFeed } from "./parseFeed.js";
 export type { RssItem } from "./xml.js";
 export { parseXml, text } from "./xml.js";

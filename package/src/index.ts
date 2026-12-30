@@ -1,9 +1,9 @@
 import type { Loader } from "astro/loaders";
-import { z } from "astro/zod";
 import type { StoredShow } from "./episodes.js";
-import { fetchFeed, type ParseFeedOptions, parseFeed } from "./parseFeed.js";
+import { loadFeed } from "./loadFeed.js";
+import type { ParseFeedOptions } from "./parseFeed.js";
 import { type Sanitize, sanitizeDefaults } from "./sanitize.js";
-import { podcastEpisodeSchema, podcastShowSchema } from "./schema.js";
+import { podcastEpisodeSchema } from "./schema.js";
 
 export type { PodcastCollection, Show } from "./episodes.js";
 export { getEpisodes, getShow } from "./episodes.js";
@@ -21,24 +21,6 @@ export interface PodcastLoaderOptions extends ParseFeedOptions {
 	 */
 	url: string;
 }
-
-/** Fetches and parses a feed and validates its show, naming its URL in any error. */
-const loadFeed = async (url: string, options: ParseFeedOptions) => {
-	try {
-		const { show, episodes } = parseFeed(await fetchFeed(url), options);
-		const storedShow: StoredShow = {
-			data: podcastShowSchema.parse(show),
-			html: show.html,
-		};
-		return { show: storedShow, episodes };
-	} catch (cause) {
-		const message =
-			cause instanceof z.ZodError
-				? z.prettifyError(cause)
-				: (cause as Error).message;
-		throw new Error(`Couldn't load ${url}: ${message}`, { cause });
-	}
-};
 
 /**
  * Loads a podcast's RSS feed as a content collection of episodes.
@@ -73,7 +55,9 @@ export function podcastLoader({
 		name: "podcast-loader",
 		schema: podcastEpisodeSchema,
 		async load({ store, logger, parseData, generateDigest }) {
-			const { show, episodes } = await loadFeed(url, options);
+			const { show: loadedShow, episodes } = await loadFeed(url, options);
+			const { html: showHtml, ...showData } = loadedShow;
+			const show: StoredShow = { data: showData, html: showHtml };
 			const playable = episodes.filter(({ title, audio }) => {
 				if (!audio.url) logger.warn(`Skipped "${title}": no audio file`);
 				return audio.url;

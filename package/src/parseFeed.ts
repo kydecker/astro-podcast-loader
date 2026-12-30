@@ -121,21 +121,6 @@ export interface PodcastEpisode {
 	html: string;
 }
 
-/**
- * Fetches a feed's XML, throwing if the response isn't successful.
- * @example
- * ```ts
- * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
- * ```
- */
-export const fetchFeed = async (url: string): Promise<string> => {
-	const response = await fetch(url);
-	if (!response.ok) {
-		throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
-	}
-	return response.text();
-};
-
 /** Text in lowercase, with hyphens for spaces and no punctuation. */
 const slugify = (value = ""): string =>
 	value
@@ -161,7 +146,7 @@ const titleSlugs = (items: GenerateSlugOptions[]): string[] => {
  * Parses a podcast feed's XML into its show and episodes, without validating them.
  * @example
  * ```ts
- * const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
+ * const xml = await readFile("feed.xml", "utf8");
  * const { show, episodes } = parseFeed(xml);
  * ```
  */

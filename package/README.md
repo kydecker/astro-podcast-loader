@@ -266,27 +266,36 @@ The default options for [`sanitize`](#sanitize), to add to or filter. They're sa
 
 To build a custom loader or read a feed yourself, import these from `astro-podcast-loader/feed`:
 
-| Export                                    | Description                                          |
-| ----------------------------------------- | ---------------------------------------------------- |
-| [`fetchFeed`](#fetchfeed)                 | Fetches a feed's XML.                                |
-| [`parseFeed`](#parsefeed)                 | Parses a feed's XML into a show and its episodes.    |
-| [`podcastShowSchema`](#podcastshowschema) | The schema of a show's details.                      |
-| [`parseXml`](#parsexml)                   | Parses a feed's XML, keeping its original structure. |
-| [`text`](#text)                           | Gets the text of an element from `parseXml`.         |
+| Export                    | Description                                          |
+| ------------------------- | ---------------------------------------------------- |
+| [`loadFeed`](#loadfeed)   | Fetches and parses a feed, and validates its show.   |
+| [`parseFeed`](#parsefeed) | Parses a feed's XML into a show and its episodes.    |
+| [`parseXml`](#parsexml)   | Parses a feed's XML, keeping its original structure. |
+| [`text`](#text)           | Gets the text of an element from `parseXml`.         |
 
-### `fetchFeed`
+### `loadFeed`
 
-`fetchFeed(url)` fetches a feed's XML as a string. It throws an error if the response isn't successful.
+`loadFeed(url, options?)` fetches and parses a feed, and validates its show. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`. Errors include the feed's URL.
+
+Use it to combine episodes with other data in a custom loader:
 
 ```ts
-import { fetchFeed } from "astro-podcast-loader/feed";
+import { loadFeed } from "astro-podcast-loader/feed";
 
-const xml = await fetchFeed("https://friendsatthetable.libsyn.com/rss");
+const { show, episodes } = await loadFeed(
+  "https://friendsatthetable.libsyn.com/rss",
+);
+const withImages = episodes.map((episode) => ({
+  ...episode,
+  hasImages: episode.html.includes("<img"),
+}));
 ```
+
+Episodes aren't validated, so that you can change them first. Validate them with [`podcastEpisodeSchema`](#podcastepisodeschema), or a schema that extends it.
 
 ### `parseFeed`
 
-`parseFeed(xml, options?)` parses a feed's XML. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`.
+`parseFeed(xml, options?)` parses XML you already have, like a saved or private feed. It takes the same options as [`podcastLoader`](#podcastloader), apart from `url`.
 
 ```ts
 import { parseFeed } from "astro-podcast-loader/feed";
@@ -294,15 +303,7 @@ import { parseFeed } from "astro-podcast-loader/feed";
 const { show, episodes } = parseFeed(xml);
 ```
 
-`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`. Validate the data with [`podcastEpisodeSchema`](#podcastepisodeschema) and [`podcastShowSchema`](#podcastshowschema).
-
-### `podcastShowSchema`
-
-The Zod schema of a show's details, to validate the `show` from `parseFeed`:
-
-```ts
-const data = podcastShowSchema.parse(show);
-```
+`episodes` are in feed order. Each episode's show notes, and the show's description, are in `html`. The data isn't validated. Validate episodes with [`podcastEpisodeSchema`](#podcastepisodeschema).
 
 ### `parseXml`
 
@@ -322,7 +323,7 @@ text(latest.title); // "Perpetua Prelude 01"
 
 ### Feed types
 
-`ParseFeedOptions`, `PodcastFeed`, `PodcastShow`, `PodcastEpisode`, `Transcript` and `RssItem`.
+`ParseFeedOptions`, `LoadedFeed`, `PodcastFeed`, `PodcastShow`, `PodcastEpisode`, `Transcript` and `RssItem`.
 
 ## License
 
