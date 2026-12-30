@@ -11,12 +11,12 @@ const transcript = z.object({
 	rel: z.string().optional(),
 });
 
-const podcastShowSchema = z.object({
+/** The schema of a show's details. */
+export const podcastShowSchema = z.object({
 	title: z.string(),
 	summary: z.string(),
-	description: z.string(),
 	link: optionalWebUrl,
-	image: optionalWebUrl,
+	cover: optionalWebUrl,
 	author: z.string().optional(),
 	language: z.string().optional(),
 	copyright: z.string().optional(),
@@ -37,7 +37,6 @@ const podcastShowSchema = z.object({
  * ```
  */
 export const podcastEpisodeSchema = z.object({
-	show: podcastShowSchema,
 	slug: z.string(),
 	guid: z.string(),
 	title: z.string(),
@@ -53,7 +52,10 @@ export const podcastEpisodeSchema = z.object({
 	audio: z.object({
 		url: webUrl,
 		type: z.string().optional(),
+		/** The file's size in bytes. */
 		length: z.number().optional(),
+		/** In seconds. */
+		duration: z.number().optional(),
 	}),
 	transcripts: z
 		.array(transcript.optional().catch(undefined))
@@ -62,7 +64,6 @@ export const podcastEpisodeSchema = z.object({
 		.object({ url: webUrl, type: z.string().optional() })
 		.optional()
 		.catch(undefined),
-	durationSeconds: z.number().optional(),
-	image: optionalWebUrl,
+	cover: optionalWebUrl,
 	summary: z.string(),
 });

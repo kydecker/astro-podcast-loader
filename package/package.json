@@ -17,10 +17,6 @@
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
 		},
-		"./episodes": {
-			"types": "./dist/episodes.d.ts",
-			"import": "./dist/episodes.js"
-		},
 		"./feed": {
 			"types": "./dist/feed.d.ts",
 			"import": "./dist/feed.js"

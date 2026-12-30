@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { fetchFeed, parseFeed } from "astro-podcast-loader";
+import { fetchFeed, parseFeed } from "astro-podcast-loader/feed";
 
 /** The latest episode, read with the parser instead of a collection. */
 export const GET: APIRoute = async () => {

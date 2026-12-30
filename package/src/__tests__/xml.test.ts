@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseXml, text } from "../feed.js";
+import { parseXml, text } from "../xml.js";
 
 describe("text", () => {
 	it("reads the text of an element, or the first if repeated", () => {

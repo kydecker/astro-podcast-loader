@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { podcastEpisodeSchema } from "../schema.js";
+import { podcastEpisodeSchema, podcastShowSchema } from "../schema.js";
 import { PRELUDE_01 } from "./fixtures.js";
 
 const show = {
 	title: "Friends at the Table",
-	description: "",
 	categories: [],
 	summary: "",
 };
@@ -17,7 +16,6 @@ const episode = {
 	},
 	summary: "",
 	transcripts: [],
-	show,
 };
 
 describe("podcastEpisodeSchema", () => {
@@ -31,16 +29,14 @@ describe("podcastEpisodeSchema", () => {
 	);
 
 	it("leaves out optional URLs that are invalid or unsafe", () => {
-		const invalid = { link: "javascript:alert(1)", image: "/a.jpg" };
-		const data = podcastEpisodeSchema.parse({
-			...episode,
-			...invalid,
-			show: { ...show, ...invalid },
-		});
-		expect(data.link).toBeUndefined();
-		expect(data.image).toBeUndefined();
-		expect(data.show.link).toBeUndefined();
-		expect(data.show.image).toBeUndefined();
+		const invalid = { link: "javascript:alert(1)", cover: "/a.jpg" };
+		for (const data of [
+			podcastEpisodeSchema.parse({ ...episode, ...invalid }),
+			podcastShowSchema.parse({ ...show, ...invalid }),
+		]) {
+			expect(data.link).toBeUndefined();
+			expect(data.cover).toBeUndefined();
+		}
 	});
 
 	it("leaves out transcripts and chapters with unsafe URLs", () => {
@@ -59,9 +55,10 @@ describe("podcastEpisodeSchema", () => {
 		const data = podcastEpisodeSchema.parse({
 			...episode,
 			episodeType: "interview",
-			show: { ...show, type: "weekly" },
 		});
 		expect(data.episodeType).toBe("full");
-		expect(data.show.type).toBe("episodic");
+		expect(podcastShowSchema.parse({ ...show, type: "weekly" }).type).toBe(
+			"episodic",
+		);
 	});
 });

@@ -37,10 +37,10 @@ describe("parseFeed", () => {
 				url: "https://traffic.libsyn.com/secure/friendsatthetable/Perpetua_Prelude_01.mp3?dest-id=550849",
 				type: "audio/mpeg",
 				length: 90875096,
+				duration: 5125,
 			},
 			transcripts: [],
-			durationSeconds: 5125,
-			image:
+			cover:
 				"https://static.libsyn.com/p/assets/8/e/7/0/8e70698e0881351ad959afa2a1bf1c87/PerpetuaCover.jpg",
 			summary:
 				"A CLOCK STRIKES. A BELL RINGS. Welcome to Perpetua: Prelude, a short, six episode prologue to Perpetua, our next full season of Friends at the Table. For Perpetua proper, we'll be playing Fabula Ultima, following two groups of unlikely heroes as they investigate ancient mysteries, confront rivals and villains, and grow together as friends and allies.",
@@ -111,7 +111,7 @@ describe("parseFeed", () => {
 		["1::05", 3605],
 		["", undefined],
 	])("reads a duration of %j as %j seconds", (duration, seconds) => {
-		expect(parseOne({ duration }).durationSeconds).toBe(seconds);
+		expect(parseOne({ duration }).audio.duration).toBe(seconds);
 	});
 
 	it.each([
@@ -134,11 +134,11 @@ describe("parseFeed", () => {
 	});
 
 	it("falls back to the show's cover without an episode image", () => {
-		expect(parseOne({}).image).toBe(CHANNEL_IMAGE);
+		expect(parseOne({}).cover).toBe(CHANNEL_IMAGE);
 		const [episode] = parseEpisodes(
 			feedXml([PRELUDE_01], `<image><url>${CHANNEL_IMAGE}</url></image>`),
 		);
-		expect(episode?.image).toBe(CHANNEL_IMAGE);
+		expect(episode?.cover).toBe(CHANNEL_IMAGE);
 	});
 
 	describe("summary", () => {
@@ -319,9 +319,9 @@ describe("parseFeed", () => {
 			expect(parseFeed(FEED).show).toEqual({
 				title: "Friends at the Table",
 				summary: about,
-				description: about,
+				html: about,
 				link: "https://friendsatthetable.net",
-				image: CHANNEL_IMAGE,
+				cover: CHANNEL_IMAGE,
 				author: "Friends at the Table",
 				language: "en",
 				copyright: "Friends at the Table Copyright 2015. All rights reserved.",
@@ -337,16 +337,16 @@ describe("parseFeed", () => {
 					"<description><![CDATA[<p>A <b>fine</b> show &amp; more.</p><p>Really.</p>]]></description>",
 				).summary,
 			).toBe("A fine show & more. Really.");
-			expect(
-				parseShow("<itunes:summary>Fallback.</itunes:summary>").description,
-			).toBe("Fallback.");
+			expect(parseShow("<itunes:summary>Fallback.</itunes:summary>").html).toBe(
+				"Fallback.",
+			);
 		});
 
 		it("leaves out what the feed doesn't have", () => {
 			expect(parseShow("<title>The Show</title>")).toEqual({
 				title: "The Show",
 				summary: "",
-				description: "",
+				html: "",
 				categories: [],
 			});
 			expect(parseShow("<link>https://example.com</link>").title).toBe(
@@ -365,7 +365,7 @@ describe("parseFeed", () => {
 				parseShow(
 					'<description><![CDATA[<a href="https://example.com">A</a>]]></description>',
 					{ sanitize: { transformTags: { a: "em" }, allowedAttributes: {} } },
-				).description,
+				).html,
 			).toBe("<em>A</em>");
 		});
 	});

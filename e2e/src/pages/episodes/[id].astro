@@ -12,12 +12,12 @@ export async function getStaticPaths() {
 }
 
 const { episode } = Astro.props;
-const { title, image, minutes, season, episode: number } = episode.data;
+const { title, cover, minutes, season, episode: number } = episode.data;
 const { Content } = await render(episode);
 ---
 
 <BaseLayout title={title}>
-	<img src={image} alt="" width="300" height="300" data-testid="cover" />
+	<img src={cover} alt="" width="300" height="300" data-testid="cover" />
 	<p data-testid="details">
 		Season {season}, episode {number}, {minutes} minutes
 	</p>

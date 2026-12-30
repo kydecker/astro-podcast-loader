@@ -1,4 +1,3 @@
-import { parseXml, type RssItem, text } from "./feed.js";
 import { type Sanitize, sanitizeNotes, toParagraphs } from "./sanitize.js";
 import {
 	attr,
@@ -8,6 +7,7 @@ import {
 	toSeconds,
 	toTranscripts,
 } from "./values.js";
+import { parseXml, type RssItem, text } from "./xml.js";
 
 export interface GenerateSlugOptions {
 	link?: string;
@@ -50,10 +50,10 @@ export interface PodcastShow {
 	title?: string;
 	/** The opening paragraphs as plain text. */
 	summary: string;
-	/** Sanitized HTML. */
-	description: string;
+	/** The description as sanitized HTML. */
+	html: string;
 	link?: string;
-	image?: string;
+	cover?: string;
 	author?: string;
 	language?: string;
 	copyright?: string;
@@ -90,14 +90,20 @@ export interface PodcastEpisode {
 	episode?: number;
 	episodeType?: string;
 	explicit?: boolean;
-	audio: { url?: string; type?: string; length?: number };
+	audio: {
+		url?: string;
+		type?: string;
+		/** The file's size in bytes. */
+		length?: number;
+		/** In seconds. */
+		duration?: number;
+	};
 	/** The same transcript in each format the feed has. */
 	transcripts: Transcript[];
 	/** A JSON file of chapters. */
 	chapters?: { url: string; type?: string };
-	durationSeconds?: number;
 	/** The episode's cover, or the show's if it has none. */
-	image?: string;
+	cover?: string;
 	/** The opening paragraphs as plain text. */
 	summary: string;
 	/** Sanitized show notes, from the longer of `description` and `content:encoded`. */
@@ -166,7 +172,7 @@ export const parseFeed = (
 	const channel = parseXml(xml).rss?.channel;
 	if (!channel) throw new Error("Not an RSS feed: no <channel> found");
 	const items: RssItem[] = channel.item ?? [];
-	const channelImage =
+	const showCover =
 		attr(channel["itunes:image"], "href") ?? text(channel.image?.url);
 
 	const drafts = items.map((item) => ({
@@ -186,9 +192,9 @@ export const parseFeed = (
 	const show: PodcastShow = {
 		title: text(channel.title),
 		summary: toSummary(showDescription),
-		description: sanitizeNotes(showDescription, sanitize),
+		html: sanitizeNotes(showDescription, sanitize),
 		link: text(channel.link),
-		image: channelImage,
+		cover: showCover,
 		author: text(channel["itunes:author"]),
 		language: text(channel.language),
 		copyright: text(channel.copyright),
@@ -231,13 +237,13 @@ export const parseFeed = (
 				url: attr(item.enclosure, "url"),
 				type: attr(item.enclosure, "type"),
 				length: toNumber(attr(item.enclosure, "length")),
+				duration: toSeconds(text(item["itunes:duration"])),
 			},
 			transcripts: toTranscripts(item["podcast:transcript"]),
 			chapters: chaptersUrl
 				? { url: chaptersUrl, type: attr(item["podcast:chapters"], "type") }
 				: undefined,
-			durationSeconds: toSeconds(text(item["itunes:duration"])),
-			image: attr(item["itunes:image"], "href") ?? channelImage,
+			cover: attr(item["itunes:image"], "href") ?? showCover,
 			summary: toSummary(description || content),
 			html: sanitizeNotes(notes, sanitize),
 		};

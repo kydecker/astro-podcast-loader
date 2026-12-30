@@ -1,5 +1,5 @@
 import type { CollectionEntry } from "astro:content";
-import { getEpisodes } from "astro-podcast-loader/episodes";
+import { getEpisodes } from "astro-podcast-loader";
 
 export type Episode = CollectionEntry<
 	"friendsAtTheTable" | "sideStory" | "intoTheAether"

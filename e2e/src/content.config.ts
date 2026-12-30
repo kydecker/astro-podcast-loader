@@ -9,7 +9,7 @@ const friendsAtTheTable = defineCollection({
 	}),
 	schema: podcastEpisodeSchema.transform((episode) => ({
 		...episode,
-		minutes: Math.round((episode.durationSeconds ?? 0) / 60),
+		minutes: Math.round((episode.audio.duration ?? 0) / 60),
 	})),
 });
 

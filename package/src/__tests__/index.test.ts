@@ -67,7 +67,7 @@ describe("podcastLoader", () => {
 		respondWith([{ ...PRELUDE_01, description: "<p>Notes.</p>" }]);
 		await load();
 		const entry = store.get("perpetua-prelude-01");
-		expect(entry?.rendered).toEqual({ html: "<p>Notes.</p>" });
+		expect(entry?.rendered?.html).toBe("<p>Notes.</p>");
 		expect(entry?.data).not.toHaveProperty("html");
 	});
 
@@ -82,22 +82,43 @@ describe("podcastLoader", () => {
 		});
 	});
 
-	it("includes the show's details with every episode", async () => {
+	it("stores the show once, outside of episode data", async () => {
 		respondWith(
 			[PRELUDE_02, PRELUDE_01],
 			`<itunes:image href="${CHANNEL_IMAGE}"/><description><![CDATA[<p>About <b>it</b>.</p>]]></description>`,
 		);
 		await load();
-		const show = {
-			title: "Friends at the Table",
-			summary: "About it.",
-			description: "<p>About <b>it</b>.</p>",
-			image: CHANNEL_IMAGE,
-			categories: [],
-			type: "episodic",
-		};
-		expect(store.get("perpetua-prelude-01")?.data.show).toEqual(show);
-		expect(store.get("perpetua-prelude-02")?.data.show).toEqual(show);
+		const [first, second] = [
+			store.get("perpetua-prelude-02"),
+			store.get("perpetua-prelude-01"),
+		];
+		expect(first?.rendered?.metadata).toEqual({
+			show: {
+				data: {
+					title: "Friends at the Table",
+					summary: "About it.",
+					cover: CHANNEL_IMAGE,
+					categories: [],
+					type: "episodic",
+				},
+				html: "<p>About <b>it</b>.</p>",
+			},
+		});
+		expect(second?.rendered).not.toHaveProperty("metadata");
+		expect(first?.data).not.toHaveProperty("show");
+	});
+
+	it("stores the show with the first episode that has audio", async () => {
+		respondWith([{ ...PRELUDE_02, audio: "" }, PRELUDE_01]);
+		await load();
+		expect(store.get("perpetua-prelude-01")?.rendered?.metadata).toHaveProperty(
+			"show",
+		);
+	});
+
+	it("rejects a feed without a title", async () => {
+		stubFetch("<rss><channel><language>en</language></channel></rss>");
+		await expect(load()).rejects.toThrow(/Couldn't load .*at title/s);
 	});
 
 	it("changes an entry's digest when its show notes or show change", async () => {

@@ -1,15 +1,13 @@
 ---
-import { getEntry } from "astro:content";
+import { getShow } from "astro-podcast-loader";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const episode = await getEntry("friendsAtTheTable", "perpetua-prelude-01");
-if (!episode) throw new Error("Episode not found");
-const { show } = episode.data;
+const show = await getShow("friendsAtTheTable");
 ---
 
 <BaseLayout title={show.title}>
-	<img src={show.image} alt="" width="300" height="300" data-testid="cover" />
-	<div data-testid="description" set:html={show.description} />
+	<img src={show.cover} alt="" width="300" height="300" data-testid="cover" />
+	<div data-testid="description"><show.Content /></div>
 	<dl>
 		<dt>Author</dt>
 		<dd data-testid="author">{show.author}</dd>
