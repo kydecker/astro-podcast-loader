@@ -228,9 +228,9 @@ On an episode's page, use `getShow(episode.collection)`. It throws an error if t
 | `Content`    | `Component`              | The description, sanitized. Display it with `<Content />`.                   |
 | `link`       | `string?`                | The show's website, according to the feed.                                   |
 | `cover`      | `string?`                | The URL of the show's cover.                                                 |
-| `author`     | `string?`                |                                                                              |
+| `author`     | `string?`                | The show's author.                                                           |
 | `language`   | `string?`                | A language code, like `en` or `en-us`.                                       |
-| `copyright`  | `string?`                |                                                                              |
+| `copyright`  | `string?`                | The show's copyright.                                                        |
 | `categories` | `string[]`               | Categories, each followed by its subcategories.                              |
 | `type`       | `"episodic" \| "serial"` | Whether to listen in any order, or from the start. Defaults to `"episodic"`. |
 | `explicit`   | `boolean?`               | Whether the show is marked as explicit.                                      |
