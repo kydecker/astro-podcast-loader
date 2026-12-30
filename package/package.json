@@ -1,6 +1,6 @@
 {
 	"name": "astro-podcast-loader",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "An Astro content loader that turns a podcast RSS feed into a content collection.",
 	"homepage": "https://github.com/kydecker/astro-podcast-loader#readme",
 	"author": "Ky Decker",
