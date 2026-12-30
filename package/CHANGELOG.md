@@ -1,5 +1,27 @@
 # astro-podcast-loader
 
+## 0.3.0
+
+### Minor Changes
+
+- cdecd91: Export `loadFeed` from `astro-podcast-loader/feed`, to fetch and parse a feed in one step in a custom loader.
+- cdecd91: **Breaking:** Remove `fetchFeed`, `parseFeed` and `podcastShowSchema`, and the `PodcastFeed` and `PodcastShow` types, from `astro-podcast-loader/feed`. Use `loadFeed`, which fetches and parses a feed and validates its show:
+  
+  ```diff
+  - import { fetchFeed, parseFeed } from "astro-podcast-loader/feed";
+  + import { loadFeed } from "astro-podcast-loader/feed";
+  
+  - const { show, episodes } = parseFeed(await fetchFeed(url));
+  + const { show, episodes } = await loadFeed(url);
+  ```
+- cdecd91: Add the `summaryLength` option, to set how long summaries are.
+- cdecd91: **Breaking:** Throw an error if two episodes in a feed have the same guid.
+
+### Patch Changes
+
+- cdecd91: Load feeds faster by reading only the start of the show notes for each summary.
+- cdecd91: Mark the package as free of side effects, so bundlers can leave out sanitize-html and Zod when only `parseXml` and `text` are used.
+
 ## 0.2.0
 
 ### Minor Changes
