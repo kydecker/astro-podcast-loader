@@ -17,7 +17,7 @@ Requires Astro 7 or later.
 npm install astro-podcast-loader
 ```
 
-Add a collection named after your podcast, with the URL of its feed:
+Then use `podcastLoader` to load data from an RSS feed:
 
 ```ts
 // src/content.config.ts

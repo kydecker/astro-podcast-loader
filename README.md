@@ -10,13 +10,15 @@
 
 > **Note:** This loader reads podcast data from the RSS feed of a third-party hosting platform. To create, host and manage a podcast, use a platform like [Libsyn](https://libsyn.com), [Transistor](https://transistor.fm), [Buzzsprout](https://www.buzzsprout.com) or [Simplecast](https://www.simplecast.com), then give the loader the URL of your feed.
 
+## Quick start
+
 To get started, install the package:
 
 ```sh
 npm install astro-podcast-loader
 ```
 
-Then add a collection named after your podcast, with the URL of its feed:
+Then use `podcastLoader` to load data from an RSS feed:
 
 ```ts
 // src/content.config.ts
