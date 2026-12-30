@@ -25,7 +25,7 @@ import { defineCollection } from "astro:content";
 import { podcastLoader } from "astro-podcast-loader";
 
 const episodes = defineCollection({
-	loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
+  loader: podcastLoader({ url: "https://friendsatthetable.libsyn.com/rss" }),
 });
 
 export const collections = { episodes };

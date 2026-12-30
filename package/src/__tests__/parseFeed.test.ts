@@ -268,6 +268,7 @@ describe("parseFeed", () => {
 				"partizan-17-bitter-air-threecard",
 			],
 			["- Bonus -", "bonus"],
+			["Taylor\u00a0Swift", "taylor-swift"],
 		])("of %j have no extra hyphens", (title, slug) => {
 			expect(parseOne({ title }).slug).toBe(slug);
 		});

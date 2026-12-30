@@ -1,4 +1,3 @@
-import GithubSlugger, { slug as slugify } from "github-slugger";
 import { parseXml, type RssItem, text } from "./feed.js";
 import { type Sanitize, sanitizeNotes, toParagraphs } from "./sanitize.js";
 import {
@@ -131,17 +130,25 @@ export const fetchFeed = async (url: string): Promise<string> => {
 	return response.text();
 };
 
-/** A slug made from a title, without repeated hyphens. */
-const titleSlug = (title: string): string =>
-	slugify(title).split("-").filter(Boolean).join("-");
+/** Text in lowercase, with hyphens for spaces and no punctuation. */
+const slugify = (value = ""): string =>
+	value
+		.toLowerCase()
+		.replace(/[^\p{L}\p{M}\p{Nd}_\s-]/gu, "")
+		.split(/[\s-]+/)
+		.filter(Boolean)
+		.join("-");
 
 /** Slugs made from titles, numbering repeats from the oldest. */
 const titleSlugs = (items: GenerateSlugOptions[]): string[] => {
-	const slugger = new GithubSlugger();
-	return [...items]
-		.reverse()
-		.map(({ title = "", guid = "" }) => slugger.slug(titleSlug(title) || guid))
-		.reverse();
+	const slugs = new Set<string>();
+	for (const { title, guid } of [...items].reverse()) {
+		const base = slugify(title) || slugify(guid);
+		let slug = base;
+		for (let n = 1; slugs.has(slug); n++) slug = `${base}-${n}`;
+		slugs.add(slug);
+	}
+	return [...slugs].reverse();
 };
 
 /**
