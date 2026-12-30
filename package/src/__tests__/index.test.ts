@@ -182,12 +182,6 @@ describe("podcastLoader", () => {
 		);
 	});
 
-	it("loads episodes that share a guid", async () => {
-		respondWith([{ ...PRELUDE_02, guid: PRELUDE_01.guid }, PRELUDE_01]);
-		await load();
-		expect(store.keys()).toHaveLength(2);
-	});
-
 	it("keeps stored entries when an episode is invalid", async () => {
 		respondWith([PRELUDE_01]);
 		await load();

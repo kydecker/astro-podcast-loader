@@ -6,6 +6,7 @@ import {
 	feedXml,
 	type Item,
 	PRELUDE_01,
+	PRELUDE_02,
 } from "./fixtures.js";
 
 const parseEpisodes = (xml: string, options?: ParseFeedOptions) =>
@@ -306,6 +307,13 @@ describe("parseFeed", () => {
 	it("rejects a missing guid", () => {
 		expect(() => parseOne({ guid: undefined })).toThrow(
 			'Episode "Perpetua Prelude 01" has no guid',
+		);
+	});
+
+	it("rejects a repeated guid", () => {
+		const xml = feedXml([{ ...PRELUDE_02, guid: PRELUDE_01.guid }, PRELUDE_01]);
+		expect(() => parseFeed(xml)).toThrow(
+			`Two episodes have the guid "${PRELUDE_01.guid}"`,
 		);
 	});
 

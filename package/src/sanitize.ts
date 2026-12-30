@@ -37,25 +37,40 @@ const INLINE_TAGS = "a b code em font i s small span strong sub sup u".split(
 const unescapeText = (text: string): string =>
 	text.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
 
-/** The paragraphs of some HTML as plain text, without headings. */
-export const toParagraphs = (html: string): string[] => {
+const SUMMARY_LENGTH = 200;
+
+/** Thrown to stop sanitize-html once a summary is long enough. */
+const SUMMARY_DONE = Symbol("summary done");
+
+/** The opening paragraphs of some HTML as plain text, without headings. */
+export const toSummary = (html: string): string => {
+	let summary = "";
 	let content = "";
+	const endParagraph = () => {
+		const paragraph = content.replace(/\s+/g, " ").trim();
+		content = "";
+		if (!paragraph) return;
+		summary = summary ? `${summary} ${paragraph}` : paragraph;
+		if (summary.length >= SUMMARY_LENGTH) throw SUMMARY_DONE;
+	};
 	const separate = (tag: string) => {
-		if (tag === "p" || HEADINGS.includes(tag)) content += "\0";
+		if (tag === "p" || HEADINGS.includes(tag)) endParagraph();
 		else if (!INLINE_TAGS.includes(tag)) content += " ";
 	};
-	sanitizeHtml(html, {
-		allowedTags: [],
-		nonTextTags: ["script", "style", ...HEADINGS],
-		onOpenTag: separate,
-		onCloseTag: separate,
-		textFilter: (text) => {
-			content += unescapeText(text);
-			return "";
-		},
-	});
-	return content
-		.split("\0")
-		.map((paragraph) => paragraph.replace(/\s+/g, " ").trim())
-		.filter(Boolean);
+	try {
+		sanitizeHtml(html, {
+			allowedTags: [],
+			nonTextTags: ["script", "style", ...HEADINGS],
+			onOpenTag: separate,
+			onCloseTag: separate,
+			textFilter: (text) => {
+				content += unescapeText(text);
+				return "";
+			},
+		});
+		endParagraph();
+	} catch (error) {
+		if (error !== SUMMARY_DONE) throw error;
+	}
+	return summary;
 };

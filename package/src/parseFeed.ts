@@ -1,4 +1,4 @@
-import { type Sanitize, sanitizeNotes, toParagraphs } from "./sanitize.js";
+import { type Sanitize, sanitizeNotes, toSummary } from "./sanitize.js";
 import {
 	attr,
 	categoryNames,
@@ -110,17 +110,6 @@ export interface PodcastEpisode {
 	html: string;
 }
 
-const SUMMARY_LENGTH = 200;
-
-const toSummary = (html: string): string => {
-	let summary = "";
-	for (const paragraph of toParagraphs(html)) {
-		if (summary.length >= SUMMARY_LENGTH) break;
-		summary = summary ? `${summary} ${paragraph}` : paragraph;
-	}
-	return summary;
-};
-
 /**
  * Fetches a feed's XML, throwing if the response isn't successful.
  * @example
@@ -185,6 +174,7 @@ export const parseFeed = (
 		? drafts.map(({ link, guid, title }) => generateSlug({ link, guid, title }))
 		: titleSlugs(drafts);
 
+	const guids = new Set<string>();
 	const slugs = new Set<string>();
 
 	const showDescription =
@@ -205,6 +195,9 @@ export const parseFeed = (
 
 	const episodes = drafts.map(({ item, link, guid, title }, i) => {
 		if (!guid) throw new Error(`Episode "${title}" has no guid`);
+		if (guids.has(guid))
+			throw new Error(`Two episodes have the guid "${guid}"`);
+		guids.add(guid);
 
 		const slug = generatedSlugs[i];
 		if (!slug) {

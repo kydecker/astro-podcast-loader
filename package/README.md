@@ -61,6 +61,7 @@ The build fails, with a message saying why, if:
 
 - the feed can't be fetched, isn't RSS or has no title
 - an episode is missing a guid, title or valid date, or its audio URL is invalid
+- two episodes have the same guid
 - `generateSlug` returns the same slug twice, or no slug
 
 Episodes without an audio file are skipped with a warning.
